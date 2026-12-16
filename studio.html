@@ -305,10 +305,11 @@
         <input id="licInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono" />
       </label>
       <label class="block space-y-1">
-        <span class="text-slate-400">Gumroad Product Permalink</span>
+        <span class="text-slate-400">FlexForge License Tier</span>
         <select id="licPermalink" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 font-mono text-[11px]">
-          <option value="flexforge-studio-pro">flexforge-studio-pro (Studio SaaS Pass)</option>
-          <option value="flexforge-all6-tpu-pack" selected>flexforge-all6-tpu-pack ($19 Early-Bird Pro Pack)</option>
+          <option value="flexforge-studio-pro" selected>flexforge-studio-pro ($19/mo Pro · $99/mo Clinic SaaS)</option>
+          <option value="flexforge-blender-addon">flexforge-blender-addon ($39/$129 Lattice Pro)</option>
+          <option value="flexforge-all6-tpu-pack">flexforge-all6-tpu-pack ($19 Early-Bird Pro Pack)</option>
           <option value="flexforge-custom-scan-stl">flexforge-custom-scan-stl ($79 Custom Pilot)</option>
         </select>
       </label>
@@ -320,7 +321,7 @@
     </div>
     <div class="flex flex-col sm:flex-row gap-2">
       <button onclick="verifyGumroadKey()" class="btn flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">Verify &amp; Unlock Pro</button>
-      <a href="https://lhxplorer3.gumroad.com/l/flexforge-all6-tpu-pack" target="_blank" rel="noopener noreferrer" class="btn py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-sky-300 font-bold text-xs text-center">Get Key ($19) ↗</a>
+      <a href="https://lhxplorer3.gumroad.com/l/flexforge-studio-pro" target="_blank" rel="noopener noreferrer" class="btn py-2.5 px-3.5 rounded-xl bg-slate-800 border border-emerald-400/45 text-emerald-300 font-bold text-xs text-center">Get Pro Key ($19/mo) ↗</a>
     </div>
     <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
       <span>Want to test slicer compatibility first?</span>
@@ -1225,6 +1226,11 @@ function refreshLicenseUI() {
   }
 }
 
+const GUMROAD_PRODUCT_IDS = {
+  'flexforge-studio-pro': ['0XJnNRAfthNHSQ7iRc5IVg==', '0XJnNRAfthNHSQ7iRc5lVg=='],
+  'flexforge-blender-addon': ['Pp7Qr2McLBpMZVRNbPROhw=='],
+};
+
 async function verifyGumroadKey() {
   const key = (document.getElementById('licInput').value || '').trim();
   const permalink = document.getElementById('licPermalink').value;
@@ -1234,21 +1240,39 @@ async function verifyGumroadKey() {
     return;
   }
   msg.textContent = 'Verifying license key with Gumroad API...';
-  try {
-    const body = new URLSearchParams({ product_permalink: permalink, license_key: key, increment_uses_count: 'true' });
-    const resp = await fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body });
-    const data = await resp.json();
-    if (data && data.success) {
-      proUnlocked = true;
-      try { localStorage.setItem('ff_studio_pro_v1', 'true'); } catch (_) {}
-      refreshLicenseUI();
-      msg.className = 'text-xs font-mono text-emerald-300';
-      msg.textContent = `✓ License verified (uses: ${data.uses || 1})! Full STL/3MF & Clinic PDF unlocked.`;
-      setTimeout(() => closeModal('licModal'), 900);
-    } else {
-      msg.className = 'text-xs font-mono text-rose-400';
-      msg.textContent = (data && data.message) ? `Gumroad: ${data.message}` : 'Invalid key for selected product permalink.';
+  // Try official Gumroad v2 product_id candidates first, then permalink fallback
+  const attempts = [];
+  for (const pid of (GUMROAD_PRODUCT_IDS[permalink] || [])) {
+    attempts.push({ product_id: pid, license_key: key, increment_uses_count: 'true' });
+  }
+  for (const allPid of ['0XJnNRAfthNHSQ7iRc5IVg==', '0XJnNRAfthNHSQ7iRc5lVg==', 'Pp7Qr2McLBpMZVRNbPROhw==']) {
+    if (!attempts.some(a => a.product_id === allPid)) {
+      attempts.push({ product_id: allPid, license_key: key, increment_uses_count: 'true' });
     }
+  }
+  attempts.push({ product_permalink: permalink, license_key: key, increment_uses_count: 'true' });
+
+  let lastData = null;
+  try {
+    for (const params of attempts) {
+      const resp = await fetch('https://api.gumroad.com/v2/licenses/verify', {
+        method: 'POST',
+        body: new URLSearchParams(params),
+      });
+      const data = await resp.json();
+      lastData = data;
+      if (data && data.success) {
+        proUnlocked = true;
+        try { localStorage.setItem('ff_studio_pro_v1', 'true'); } catch (_) {}
+        refreshLicenseUI();
+        msg.className = 'text-xs font-mono text-emerald-300';
+        msg.textContent = `✓ License verified (uses: ${data.uses || 1})! Full STL/3MF & Clinic PDF unlocked.`;
+        setTimeout(() => closeModal('licModal'), 900);
+        return;
+      }
+    }
+    msg.className = 'text-xs font-mono text-rose-400';
+    msg.textContent = (lastData && lastData.message) ? `Gumroad: ${lastData.message}` : 'Invalid Gumroad license key.';
   } catch (err) {
     msg.className = 'text-xs font-mono text-rose-400';
     msg.textContent = 'Network error reaching Gumroad API. Please check connection.';
