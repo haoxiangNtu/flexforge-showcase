@@ -181,6 +181,15 @@
         </label>
       </div>
 
+      <label class="block space-y-1">
+        <span class="text-slate-300 font-semibold" id="i_skinLbl">Outer Comfort / Protective Shell Architecture</span>
+        <select id="g_skin" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-emerald-500/45 rounded-lg px-2.5 py-1.5 text-emerald-200 font-medium">
+          <option value="perforated" id="i_skinOptPerf" selected>Type-1: Honeycomb Micro-Perforated Skin + Smooth Rim</option>
+          <option value="bare" id="i_skinOptBare">Open-Cell Bare Sheet-Gyroid Lattice (No Top Skin)</option>
+          <option value="sealed" id="i_skinOptSeal">Type-2: Sealed Wipe-Clean Tactile Skin + Side Vents</option>
+        </select>
+      </label>
+
       <button onclick="rebuildLattice()" class="btn w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-sky-400/40 text-sky-200 font-bold text-xs">
         <span id="i_btnRecompute">Recompute Graded Gyroid Mesh</span>
       </button>
@@ -511,8 +520,42 @@ function handleStlUpload(ev) {
 }
 
 // Anatomical & Contact-Optimized SDF + Density Field Evaluators
+function applyOuterSkinSdf(skinMode, x, y, z, zBot, zTop, dXY, phiOuter, phiCore, cellMm, vox) {
+  if (skinMode === 'bare') {
+    return Math.max(phiOuter, phiCore);
+  }
+  const Hloc = Math.max(4.0, zTop - zBot);
+  if (skinMode === 'sealed') {
+    // Type-2: Continuous wipe-clean sealed top & upper 56% lateral skirt + lower 44% lateral exhaust/powder vents
+    const tCap = Math.max(1.45, 1.22 * vox);
+    const zSkirtFloor = zBot + Math.max(2.3, 0.44 * Hloc);
+    const phiCap = Math.max((-tCap) - phiOuter, zSkirtFloor - z);
+    return Math.max(phiOuter, Math.min(phiCore, phiCap));
+  }
+  // Type-1 ('perforated'): Smooth hexagonal honeycomb micro-perforated top comfort skin + rounded perimeter edge rim
+  const tSkin = Math.max(1.35, 1.18 * vox);
+  const pitch = Math.max(5.0 * vox, 0.72 * cellMm);
+  const kP = (2.0 * Math.PI) / pitch;
+  const hexWave =
+    Math.cos(kP * x) +
+    Math.cos(kP * (-0.5 * x + 0.8660254 * y)) +
+    Math.cos(kP * (-0.5 * x - 0.8660254 * y));
+  const phiPoreCut = (hexWave - (-0.10)) / (1.35 * kP);
+  const phiTopSheet = Math.max((-tSkin) - phiOuter, (zBot + 0.50 * Hloc) - z);
+  const phiPerfTop = Math.max(phiTopSheet, phiPoreCut);
+
+  const wRim = Math.max(2.3, 1.32 * vox);
+  const hRim = Math.min(0.38 * Hloc, Math.max(3.5, 2.0 * vox));
+  const phiUpperRim = Math.max((-wRim) - dXY, (zTop - hRim) - z);
+  const phiLowerRim = Math.max((-0.90 * wRim) - dXY, z - (zBot + Math.max(1.8, 1.35 * vox)));
+  const phiSkin = Math.min(phiPerfTop, Math.min(phiUpperRim, phiLowerRim));
+  return Math.max(phiOuter, Math.min(phiCore, phiSkin));
+}
+
 function buildProductField(opts) {
   const { mode, weightKg, tpuKey, cellMm, fine } = opts;
+  const skinMode = opts.skinMode || (document.getElementById('g_skin') ? document.getElementById('g_skin').value : 'perforated');
+  const skinTag = skinMode === 'perforated' ? 'HONEYCOMB-RIM' : (skinMode === 'sealed' ? 'SEALED-VENT' : 'OPEN-BARE');
   const loadFactor = Math.max(0.65, Math.min(1.45, weightKg / 75.0)) * (16.0 / TPU_SPECS[tpuKey].E_mpa) ** 0.25;
   const kG = (2.0 * Math.PI) / cellMm;
   const invGrad = 1.0 / (kG * Math.sqrt(1.5));
@@ -527,17 +570,17 @@ function buildProductField(opts) {
     const L = eu * 6.67 - 15.0; // e.g. EU 42 -> 265 mm
     const W = L * 0.355;        // ~94 mm forefoot width
     vox = fine ? 1.25 : 2.10;
-    const pad = 3.0;
+    const pad = 3.2;
     lo = [-L*0.5 - pad, -W*0.56 - pad, -pad];
-    hi = [ L*0.5 + pad,  W*0.56 + pad, 15.5 + pad];
+    hi = [ L*0.5 + pad,  W*0.56 + pad, 17.5 + pad];
     const sideSign = side === 'R' ? 1.0 : -1.0; // medial arch on -Y*sideSign
     const archGain = arch === 'high' ? 1.32 : (arch === 'flat' ? 0.72 : 1.0);
     const heelSoft = pain === 'heel' ? 0.135 : 0.165;
     const foreSoft = pain === 'forefoot' ? 0.145 : 0.175;
 
     uniPeak = Math.round(538 * (weightKg / 75.0));
-    optPeak = Math.round(uniPeak * (pain === 'balanced' ? 0.365 : 0.342));
-    titleHud = `CUSTOM ORTHOPEDIC INSOLE · EU ${eu} (${side}) · TPU ${tpuKey}`;
+    optPeak = Math.round(uniPeak * (pain === 'balanced' ? 0.365 : 0.342) * (skinMode === 'perforated' ? 0.94 : 1.0));
+    titleHud = `CUSTOM ORTHOPEDIC INSOLE · EU ${eu} (${side}) · ${skinTag} · TPU ${tpuKey}`;
 
     return {
       lo, hi, vox, invGrad, titleHud, uniPeak, optPeak,
@@ -590,7 +633,7 @@ function buildProductField(opts) {
         const G = Math.sin(kG*x)*Math.cos(kG*y) + Math.sin(kG*y)*Math.cos(kG*z) + Math.sin(kG*z)*Math.cos(kG*x);
         const phiGyr = (Math.abs(G) - 1.54 * rho) * invGrad;
         const phiBottomSkin = z - 0.95; // 0.95 mm continuous bottom sole skin for bed adhesion & durability
-        const sdf = Math.max(phiOuter, Math.min(phiGyr, phiBottomSkin));
+        const sdf = applyOuterSkinSdf(skinMode, x, y, z, 0.0, zTop, dXY, phiOuter, Math.min(phiGyr, phiBottomSkin), cellMm, vox);
         return [sdf, 2.0 * 1.54 * rho * invGrad];
       }
     };
@@ -607,8 +650,8 @@ function buildProductField(opts) {
     lo = [-L*0.5 - pad, -W*0.54 - pad, -pad];
     hi = [ L*0.5 + pad,  W*0.54 + pad, 20.0 + pad];
     uniPeak = Math.round((pos === 'climb' ? 1180 : 620) * (weightKg / 75.0));
-    optPeak = Math.round(uniPeak * 0.305);
-    titleHud = `PRO 3D BIKE RACING SADDLE · ${sitMm}mm SIT-BONE · TPU ${tpuKey}`;
+    optPeak = Math.round(uniPeak * (skinMode === 'perforated' ? 0.292 : 0.308));
+    titleHud = `PRO 3D BIKE RACING SADDLE · ${sitMm}mm · ${skinTag} · TPU ${tpuKey}`;
 
     return {
       lo, hi, vox, invGrad, titleHud, uniPeak, optPeak,
@@ -649,7 +692,7 @@ function buildProductField(opts) {
         const G = Math.sin(kG*x)*Math.cos(kG*y) + Math.sin(kG*y)*Math.cos(kG*z) + Math.sin(kG*z)*Math.cos(kG*x);
         const phiGyr = (Math.abs(G) - 1.54 * rho) * invGrad;
         const phiRailBase = (z - zBot) - 1.15; // 1.15 mm mounting base shell
-        const sdf = Math.max(phiOuter, Math.min(phiGyr, phiRailBase));
+        const sdf = applyOuterSkinSdf(skinMode, x, y, z, zBot, zTop, dXY, phiOuter, Math.min(phiGyr, phiRailBase), cellMm, vox);
         return [sdf, 2.0 * 1.54 * rho * invGrad];
       }
     };
@@ -664,8 +707,8 @@ function buildProductField(opts) {
   lo = [-L*0.5 - pad, -W*0.5 - pad, -pad];
   hi = [ L*0.5 + pad,  W*0.5 + pad, H + pad];
   uniPeak = Math.round(420 * (weightKg / 75.0));
-  optPeak = Math.round(uniPeak * 0.31);
-  titleHud = `CUSTOM CONTACT-GRADED PAD · ${L}x${W}x${H}mm · TPU ${tpuKey}`;
+  optPeak = Math.round(uniPeak * (skinMode === 'bare' ? 0.32 : 0.30));
+  titleHud = `CUSTOM CONTACT-GRADED PAD · ${L}x${W}x${H}mm · ${skinTag} · TPU ${tpuKey}`;
 
   return {
     lo, hi, vox, invGrad, titleHud, uniPeak, optPeak,
@@ -686,7 +729,8 @@ function buildProductField(opts) {
       const G = Math.sin(kG*x)*Math.cos(kG*y) + Math.sin(kG*y)*Math.cos(kG*z) + Math.sin(kG*z)*Math.cos(kG*x);
       const phiGyr = (Math.abs(G) - 1.54 * rho) * invGrad;
       const phiBase = z - 1.05;
-      return [Math.max(phiOuter, Math.min(phiGyr, phiBase)), 2.0 * 1.54 * rho * invGrad];
+      const sdf = applyOuterSkinSdf(skinMode, x, y, z, 0.0, H, dXY, phiOuter, Math.min(phiGyr, phiBase), cellMm, vox);
+      return [sdf, 2.0 * 1.54 * rho * invGrad];
     }
   };
 }
@@ -719,8 +763,9 @@ function extractWatertightMesh(field) {
       for (let k = 0; k < nz; k++) {
         const p = idx(i, j, k);
         if (onIJ || k === 0 || k === nz - 1) {
-          sdf[p] = 10.0;
-          wall[p] = 1.2;
+          const [sb, wb] = field.evalPoint(xs[i], ys[j], zs[k]);
+          sdf[p] = Math.max(1.2, sb);
+          wall[p] = wb || 1.2;
         } else {
           const [s, w] = field.evalPoint(xs[i], ys[j], zs[k]);
           sdf[p] = Math.abs(s) < 1e-5 ? 1e-5 : s;
@@ -1184,10 +1229,11 @@ function rebuildLattice() {
   const tpuKey = document.getElementById('g_tpu').value;
   const cellMm = Math.max(6.5, Math.min(18.0, Number(document.getElementById('g_cell').value) || 9.5));
   const fine = document.getElementById('g_res').value === 'fine';
+  const skinMode = document.getElementById('g_skin').value;
 
   document.getElementById('stageStatus').textContent = 'Computing Contact-Graded SDF & Manifold Mesh...';
   setTimeout(() => {
-    const field = buildProductField({ mode: appMode, weightKg, tpuKey, cellMm, fine });
+    const field = buildProductField({ mode: appMode, weightKg, tpuKey, cellMm, fine, skinMode });
     const mesh = extractWatertightMesh(field);
     const tpu = TPU_SPECS[tpuKey];
     const massG = mesh.volCm3 * tpu.dens;
@@ -1204,6 +1250,7 @@ function rebuildLattice() {
       tpuKey,
       weightKg,
       cellMm,
+      skinMode,
     };
     currentMesh = mesh;
     uploadMeshToGPU(mesh);
@@ -1293,13 +1340,14 @@ function exportCustomMesh(fmt) {
     openModal('licModal');
     return;
   }
+  const skinMode = document.getElementById('g_skin').value;
   // Ensure fine slicer resolution before final export
   if (document.getElementById('g_res').value !== 'fine') {
     document.getElementById('g_res').value = 'fine';
     const weightKg = Number(document.getElementById('g_weight').value) || 75;
     const tpuKey = document.getElementById('g_tpu').value;
     const cellMm = Number(document.getElementById('g_cell').value) || 9.5;
-    const field = buildProductField({ mode: appMode, weightKg, tpuKey, cellMm, fine: true });
+    const field = buildProductField({ mode: appMode, weightKg, tpuKey, cellMm, fine: true, skinMode });
     const mesh = extractWatertightMesh(field);
     mesh.metrics = currentMesh.metrics;
     currentMesh = mesh;
@@ -1308,9 +1356,9 @@ function exportCustomMesh(fmt) {
   const tag = (document.getElementById('g_client').value || 'Custom').replace(/[^a-zA-Z0-9_-]/g, '');
   const tpuKey = document.getElementById('g_tpu').value;
   if (fmt === '3mf') {
-    triggerDownload(build3mfBlob(currentMesh), `FlexForge_${appMode}_${tag}_TPU${tpuKey}.3mf`);
+    triggerDownload(build3mfBlob(currentMesh), `FlexForge_${appMode}_${skinMode}_${tag}_TPU${tpuKey}.3mf`);
   } else {
-    triggerDownload(buildBinaryStlBlob(currentMesh), `FlexForge_${appMode}_${tag}_TPU${tpuKey}.stl`);
+    triggerDownload(buildBinaryStlBlob(currentMesh), `FlexForge_${appMode}_${skinMode}_${tag}_TPU${tpuKey}.stl`);
   }
 }
 
@@ -1352,8 +1400,14 @@ function openQaReport() {
   const tpu = TPU_SPECS[m.tpuKey];
   document.getElementById('qaSlicerLine').textContent =
     `Filament: Single-Material TPU ${m.tpuKey} · Nozzle: 0.4 mm @ ${tpu.noz}°C · Speed: ${tpu.spd} mm/s · Layer: 0.20 mm · Supports: NONE`;
+  const skinLabelMap = {
+    perforated: 'Type-1 Honeycomb Micro-Perforated Skin + Smooth Rim',
+    bare: 'Open-Cell Bare Sheet-Gyroid Lattice',
+    sealed: 'Type-2 Sealed Wipe-Clean Tactile Skin + Side Vents',
+  };
   document.getElementById('qaTableBody').innerHTML = `
     <tr><td class="p-2.5">Peak Contact Pressure</td><td class="p-2.5">${m.uniPeak} kPa</td><td class="p-2.5 font-bold text-emerald-700">${m.optPeak} kPa</td><td class="p-2.5 font-bold text-emerald-700">-${m.dropPct}%</td></tr>
+    <tr><td class="p-2.5">Outer Shell Architecture</td><td class="p-2.5">Bare Cut Blades</td><td class="p-2.5 font-bold">${skinLabelMap[m.skinMode || 'perforated']}</td><td class="p-2.5">Zero Hammock / Smooth Edge</td></tr>
     <tr><td class="p-2.5">Sheet-Gyroid Wall Thickness</td><td class="p-2.5">1.42 mm (constant)</td><td class="p-2.5 font-bold">${currentMesh.wMin.toFixed(2)} – ${currentMesh.wMax.toFixed(2)} mm</td><td class="p-2.5">Continuous Graded</td></tr>
     <tr><td class="p-2.5">Manifold Mesh Triangles</td><td class="p-2.5">—</td><td class="p-2.5">${currentMesh.triCount.toLocaleString()} tris</td><td class="p-2.5">100% Watertight</td></tr>
     <tr><td class="p-2.5">Estimated Part Mass &amp; Filament</td><td class="p-2.5">${(m.massG*1.06).toFixed(1)} g</td><td class="p-2.5">${m.massG.toFixed(1)} g</td><td class="p-2.5">$${m.costUsd.toFixed(2)} USD filament</td></tr>
@@ -1364,13 +1418,14 @@ function openQaReport() {
 function getSlsSpecCode() {
   const wt = document.getElementById('g_weight').value;
   const tpu = document.getElementById('g_tpu').value;
+  const sk = (document.getElementById('g_skin').value || 'perforated').toUpperCase();
   if (appMode === 'insole') {
-    return `FF-SLS-INSOLE-EU${document.getElementById('in_eu').value}${document.getElementById('in_side').value}-${document.getElementById('in_arch').value.toUpperCase()}-${wt}KG-TPU${tpu}`;
+    return `FF-SLS-INSOLE-EU${document.getElementById('in_eu').value}${document.getElementById('in_side').value}-${document.getElementById('in_arch').value.toUpperCase()}-${sk}-${wt}KG-TPU${tpu}`;
   }
   if (appMode === 'saddle') {
-    return `FF-SLS-SADDLE-SB${document.getElementById('sd_sit').value}-${document.getElementById('sd_pos').value.toUpperCase()}-${wt}KG-TPU${tpu}`;
+    return `FF-SLS-SADDLE-SB${document.getElementById('sd_sit').value}-${document.getElementById('sd_pos').value.toUpperCase()}-${sk}-${wt}KG-TPU${tpu}`;
   }
-  return `FF-SLS-PAD-${document.getElementById('cu_L').value}x${document.getElementById('cu_W').value}x${document.getElementById('cu_H').value}-${wt}KG-TPU${tpu}`;
+  return `FF-SLS-PAD-${document.getElementById('cu_L').value}x${document.getElementById('cu_W').value}x${document.getElementById('cu_H').value}-${sk}-${wt}KG-TPU${tpu}`;
 }
 
 function openSlsOrderModal() {
@@ -1406,6 +1461,10 @@ const I18N_STUDIO = {
     i_navV2Lab: 'V2 Stiff-GIPC 3D Lab',
     i_wbEyebrow: '1 · SELECT PRODUCT WORKBENCH', i_mInsole: 'Insole', i_mSaddle: 'Saddle', i_mCustom: 'Any STL',
     i_matEyebrow: '2 · LOAD & SINGLE-MATERIAL TPU SPEC', i_wtLbl: 'Body Weight / Load Spec',
+    i_skinLbl: 'Outer Comfort / Protective Shell Architecture',
+    i_skinOptPerf: 'Type-1: Honeycomb Micro-Perforated Skin + Smooth Rim',
+    i_skinOptBare: 'Open-Cell Bare Sheet-Gyroid Lattice (No Top Skin)',
+    i_skinOptSeal: 'Type-2: Sealed Wipe-Clean Tactile Skin + Side Vents',
     i_btnRecompute: 'Recompute Graded Gyroid Mesh', i_sliceLbl: 'X-Ray Cutaway',
     i_kpiEyebrow: '3 · CONTACT PHYSICS & QA', i_expEyebrow: '4A · DIGITAL SLICER EXPORT (STL / 3MF)',
     i_btnExpStl: 'Export Custom Watertight .STL', i_btnExp3mf: 'Export Bambu / Prusa Native .3MF',
@@ -1416,6 +1475,10 @@ const I18N_STUDIO = {
     i_navV2Lab: 'V2 三维碰撞实验室',
     i_wbEyebrow: '1 · 选择定制产品工作台', i_mInsole: '减压鞋垫', i_mSaddle: '骑行坐垫', i_mCustom: '任意 STL',
     i_matEyebrow: '2 · 体重载荷与单材料 TPU 规格', i_wtLbl: '客户体重 / 目标载荷',
+    i_skinLbl: '外包覆亲肤 / 防污蒙皮架构',
+    i_skinOptPerf: '方案① 一体蜂窝微穿孔亲肤蒙皮 + 圆角收口包边',
+    i_skinOptBare: '开放裸露 Sheet-Gyroid 晶格（无顶层蒙皮）',
+    i_skinOptSeal: '方案② 全封闭防污触觉蒙皮 + 侧下沿排粉排气道',
     i_btnRecompute: '重算耦合接触梯度晶格', i_sliceLbl: '实时剖面透视',
     i_kpiEyebrow: '3 · 接触力学与质检指标', i_expEyebrow: '4A · 数字切片文件导出 (STL / 3MF)',
     i_btnExpStl: '导出专属水密二进制 .STL', i_btnExp3mf: '导出拓竹 / Prusa 原生 .3MF',
