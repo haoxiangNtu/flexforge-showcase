@@ -381,7 +381,7 @@
     <textarea id="slsAddr" rows="2" placeholder="Shipping Address (Country, City, Street, Postal Code) *" class="field-input text-xs"></textarea>
     <pre id="slsBriefOut" class="hidden text-[10.5px] font-mono bg-[#fafafa] border border-[#e6e8ec] rounded-md p-2.5 text-[#111318] whitespace-pre-wrap max-h-32 overflow-y-auto"></pre>
     <div class="flex flex-col sm:flex-row gap-2">
-      <button onclick="submitSlsOrder(true)" class="btn flex-1 py-2.5 rounded-md bg-[#111318] text-white font-medium text-xs">Copy Spec &amp; Send Order via LinkedIn / Checkout ↗</button>
+      <button onclick="submitSlsOrder(true)" class="btn flex-1 py-2.5 rounded-md bg-[#111318] text-white font-medium text-xs">Copy Spec &amp; Open Gumroad Checkout ↗</button>
       <button onclick="submitSlsOrder(false)" class="btn py-2.5 px-3 rounded-md bg-white border border-[#dcdfe6] text-[#111318] font-medium text-xs">Copy Spec Only</button>
     </div>
   </div>
@@ -1346,7 +1346,7 @@ const out = document.getElementById('slsBriefOut');
 out.textContent = '✓ Manufacturing specification copied to clipboard.\n' + brief;
 out.classList.remove('hidden');
 if (openCheckout) {
-window.open('https://www.linkedin.com/company/flexforge-studio/', '_blank', 'noopener,noreferrer');
+window.open('https://lhxplorer3.gumroad.com/l/flexforge-custom-scan-stl', '_blank', 'noopener,noreferrer');
 }
 }
 function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
