@@ -1,22 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FlexForge Studio · Contact-Aware Graded TPU Lattice SaaS &amp; Custom SLS Configurator</title>
+<title>FlexForge Studio · Custom Graded TPU Lattice &amp; SLS Configurator</title>
 <meta name="description" content="Design watertight spatially-graded TPU Sheet-Gyroid insoles, bike saddles, and impact cushions in your browser. Export slicer-ready STL/3MF or order SLS-printed parts worldwide." />
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  html, body { margin: 0; padding: 0; background: #020617; color: #f8fafc; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  .glass { background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.18); }
-  .btn { transition: all 140ms ease; cursor: pointer; }
-  .btn:hover { filter: brightness(1.12); }
-  .tab-on { background: rgba(16, 185, 129, 0.20); border-color: rgba(52, 211, 153, 0.65); color: #a7f3d0; }
-  input[type=range] { accent-color: #10b981; }
+  :root {
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --sub: #f6f7f9;
+    --line: #e6e8ec;
+    --ink: #111318;
+    --ink-2: #5c6370;
+    --ink-3: #8c94a2;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .studio-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .btn { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease; cursor: pointer; }
+  .btn:hover { opacity: 0.92; }
+  .tab-on { background: #111318; border-color: #111318; color: #ffffff; }
+  .tab-off { background: #ffffff; border-color: #e6e8ec; color: #5c6370; }
+  .tab-off:hover { color: #111318; border-color: #cfd4dc; }
+  .field-input {
+    width: 100%; background: #ffffff; border: 1px solid #dcdfe6; border-radius: 6px;
+    padding: 6px 10px; color: #111318; outline: none; transition: border-color 120ms ease;
+  }
+  .field-input:focus { border-color: #111318; }
+  input[type=range] { accent-color: #111318; }
   @media print {
     body * { visibility: hidden; }
     #qaPrintModal, #qaPrintModal * { visibility: visible; }
-    #qaPrintModal { position: absolute; inset: 0; background: white !important; color: #0f172a !important; display: block !important; padding: 20px; }
+    #qaPrintModal { position: absolute; inset: 0; background: white !important; color: #111318 !important; display: block !important; padding: 20px; }
     .no-print { display: none !important; }
   }
 </style>
@@ -24,41 +47,41 @@
 <body class="min-h-screen flex flex-col">
 
 
-<header class="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/95 backdrop-blur-md">
-  <div class="max-w-[1500px] mx-auto px-4 h-14 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-      <a href="./index.html" class="btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300 hover:text-white whitespace-nowrap">← Showcase Hub</a>
-      <a href="./v2_lab.html" id="i_navV2Lab" class="btn px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs text-emerald-300 font-bold whitespace-nowrap">FlexForge V2 3D Lab</a>
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow shadow-emerald-400/50"></span>
-        <span class="font-black text-sm sm:text-base tracking-tight text-white truncate">FlexForge Studio</span>
-        <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-mono text-[10px] font-bold">CLOUD CAD / TPMS SaaS v1.0</span>
+<header class="sticky top-0 z-30 border-b border-[#e6e8ec] bg-white/95 backdrop-blur-md">
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-13 py-2.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <a href="./index.html" class="text-xs text-[#5c6370] hover:text-[#111318] font-medium whitespace-nowrap">← Hub</a>
+      <span class="text-[#dcdfe6]">/</span>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="font-semibold text-[14px] tracking-tight text-[#111318] whitespace-nowrap">FlexForge Studio</span>
+        <span class="hidden sm:inline-block text-[11px] text-[#8c94a2] truncate">Browser STL / 3MF &amp; SLS Configurator</span>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
-      <div id="licBadge" onclick="openModal('licModal')" class="btn px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-400/40 text-amber-300 font-mono text-[11px] font-bold">
-        <span id="i_licStatus">Free Preview Tier · Activate Pro</span>
-      </div>
-      <div class="flex items-center bg-slate-900 rounded-lg p-0.5 border border-slate-700/70 text-[11px] font-semibold">
-        <button id="btnEN" onclick="setLang('en')" class="btn px-2 py-1 rounded-md bg-sky-500/30 text-sky-200">EN</button>
-        <button id="btnZH" onclick="setLang('zh')" class="btn px-2 py-1 rounded-md text-slate-400">中文</button>
+      <a href="./v2_lab.html" id="i_navV2Lab" class="hidden md:inline-flex items-center px-3 py-1.5 rounded-md border border-[#e6e8ec] bg-white hover:border-[#cfd4dc] text-[#111318] text-xs font-medium whitespace-nowrap">3D Biomech Lab</a>
+      <button id="licBadge" onclick="openModal('licModal')" class="btn px-2.5 py-1.5 rounded-md bg-[#f5f6f8] hover:bg-[#eceef2] border border-[#e6e8ec] text-[#111318] font-mono text-[11px] font-medium">
+        <span id="i_licStatus">Preview · Activate Pro</span>
+      </button>
+      <div class="flex items-center bg-[#f3f4f6] rounded-md p-0.5 text-[11px] font-medium border border-[#e6e8ec]">
+        <button id="btnEN" onclick="setLang('en')" class="btn px-2.5 py-0.5 rounded bg-white text-[#111318]">EN</button>
+        <button id="btnZH" onclick="setLang('zh')" class="btn px-2.5 py-0.5 rounded text-[#5c6370]">中文</button>
       </div>
     </div>
   </div>
 </header>
 
 
-<main class="flex-1 max-w-[1500px] w-full mx-auto px-3 sm:px-5 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
   
-  <section class="lg:col-span-4 glass rounded-2xl p-4 space-y-4">
+  <section class="lg:col-span-4 studio-card p-4 space-y-4">
     <div>
-      <div id="i_wbEyebrow" class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">1 · SELECT PRODUCT WORKBENCH</div>
-      <div class="grid grid-cols-3 gap-1.5 mt-1.5 text-xs font-bold">
-        <button id="tab_insole" onclick="setMode('insole')" class="btn rounded-xl border border-slate-700 py-2 px-2 text-center tab-on"><span id="i_mInsole">Insole</span></button>
-        <button id="tab_saddle" onclick="setMode('saddle')" class="btn rounded-xl border border-slate-700 py-2 px-2 text-center text-slate-300"><span id="i_mSaddle">Saddle</span></button>
-        <button id="tab_custom" onclick="setMode('custom')" class="btn rounded-xl border border-slate-700 py-2 px-2 text-center text-slate-300"><span id="i_mCustom">Any STL</span></button>
+      <div id="i_wbEyebrow" class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8c94a2] font-medium">01 · PRODUCT WORKBENCH</div>
+      <div class="grid grid-cols-3 gap-1.5 mt-2 text-xs font-medium">
+        <button id="tab_insole" onclick="setMode('insole')" class="btn rounded-md border py-2 px-2 text-center tab-on"><span id="i_mInsole">Insole</span></button>
+        <button id="tab_saddle" onclick="setMode('saddle')" class="btn rounded-md border py-2 px-2 text-center tab-off"><span id="i_mSaddle">Saddle</span></button>
+        <button id="tab_custom" onclick="setMode('custom')" class="btn rounded-md border py-2 px-2 text-center tab-off"><span id="i_mCustom">Any STL</span></button>
       </div>
     </div>
 
@@ -66,12 +89,12 @@
     <div id="ctrl_insole" class="space-y-3 text-xs">
       <div class="grid grid-cols-2 gap-2.5">
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_shoeLbl">Shoe Size (EU)</span>
-          <input id="in_eu" type="number" min="35" max="48" step="0.5" value="42" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-mono" />
+          <span class="text-[#5c6370] font-medium" id="i_shoeLbl">Shoe Size (EU)</span>
+          <input id="in_eu" type="number" min="35" max="48" step="0.5" value="42" onchange="scheduleRebuild()" class="field-input font-mono" />
         </label>
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_sideLbl">Foot Side</span>
-          <select id="in_side" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+          <span class="text-[#5c6370] font-medium" id="i_sideLbl">Foot Side</span>
+          <select id="in_side" onchange="scheduleRebuild()" class="field-input">
             <option value="R">Right Foot (R)</option>
             <option value="L">Left Foot (L)</option>
           </select>
@@ -79,16 +102,16 @@
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_archLbl">Arch Profile</span>
-          <select id="in_arch" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+          <span class="text-[#5c6370] font-medium" id="i_archLbl">Arch Profile</span>
+          <select id="in_arch" onchange="scheduleRebuild()" class="field-input">
             <option value="normal" selected>Normal Arch</option>
             <option value="flat">Flat Foot (Firm Support)</option>
             <option value="high">High Arch (Cushioned)</option>
           </select>
         </label>
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_painLbl">Target Relief Zone</span>
-          <select id="in_pain" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+          <span class="text-[#5c6370] font-medium" id="i_painLbl">Target Relief Zone</span>
+          <select id="in_pain" onchange="scheduleRebuild()" class="field-input">
             <option value="balanced" selected>Balanced Walk/Run</option>
             <option value="heel">Heel Spur / Plantar Relief</option>
             <option value="forefoot">Forefoot Metatarsal Pad</option>
@@ -100,12 +123,12 @@
     <div id="ctrl_saddle" class="hidden space-y-3 text-xs">
       <div class="grid grid-cols-2 gap-2.5">
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_sitLbl">Sit-Bone Width (mm)</span>
-          <input id="sd_sit" type="number" min="95" max="160" step="1" value="122" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-mono" />
+          <span class="text-[#5c6370] font-medium" id="i_sitLbl">Sit-Bone Width (mm)</span>
+          <input id="sd_sit" type="number" min="95" max="160" step="1" value="122" onchange="scheduleRebuild()" class="field-input font-mono" />
         </label>
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_posLbl">Riding Posture</span>
-          <select id="sd_pos" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+          <span class="text-[#5c6370] font-medium" id="i_posLbl">Riding Posture</span>
+          <select id="sd_pos" onchange="scheduleRebuild()" class="field-input">
             <option value="climb" selected>Road Climb / All-Round</option>
             <option value="aero">Aero Sprint / TT Drops</option>
             <option value="endurance">Gravel / Endurance</option>
@@ -113,48 +136,48 @@
         </label>
       </div>
       <label class="block space-y-1">
-        <div class="flex justify-between"><span class="text-slate-300 font-semibold" id="i_cutLbl">Perineal Zero-Pressure Channel</span><span id="sd_cutVal" class="font-mono text-emerald-300">24 mm</span></div>
+        <div class="flex justify-between"><span class="text-[#5c6370] font-medium" id="i_cutLbl">Perineal Zero-Pressure Channel</span><span id="sd_cutVal" class="font-mono text-[#111318] font-semibold">24 mm</span></div>
         <input id="sd_cut" type="range" min="14" max="34" step="2" value="24" oninput="document.getElementById('sd_cutVal').textContent=this.value+' mm';scheduleRebuild()" class="w-full" />
       </label>
     </div>
 
     <div id="ctrl_custom" class="hidden space-y-3 text-xs">
-      <div class="rounded-xl bg-slate-900/90 border border-dashed border-sky-400/45 p-3 space-y-1.5">
-        <div class="font-bold text-sky-300" id="i_upTitle">Optional: Drop Customer .STL Scan / Footprint</div>
-        <input id="cu_file" type="file" accept=".stl" onchange="handleStlUpload(event)" class="block w-full text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-sky-500/20 file:text-sky-200 file:font-semibold" />
-        <div id="cu_fileInfo" class="text-[10.5px] font-mono text-slate-400">Using parametric cushion box (auto-scales to uploaded STL bounds).</div>
+      <div class="rounded-md bg-[#f8f9fb] border border-dashed border-[#cfd4dc] p-3 space-y-1.5">
+        <div class="font-semibold text-[#111318]" id="i_upTitle">Optional: Drop Customer .STL Scan / Footprint</div>
+        <input id="cu_file" type="file" accept=".stl" onchange="handleStlUpload(event)" class="block w-full text-[11px] text-[#5c6370] file:mr-2 file:py-1 file:px-2.5 file:rounded file:border file:border-[#dcdfe6] file:bg-white file:text-[#111318] file:font-medium" />
+        <div id="cu_fileInfo" class="text-[10.5px] font-mono text-[#8c94a2]">Using parametric cushion box (auto-scales to uploaded STL bounds).</div>
       </div>
       <div class="grid grid-cols-3 gap-2">
         <label class="space-y-1">
-          <span class="text-slate-400">Length (mm)</span>
-          <input id="cu_L" type="number" min="35" max="260" value="90" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-mono" />
+          <span class="text-[#5c6370]">Length (mm)</span>
+          <input id="cu_L" type="number" min="35" max="260" value="90" onchange="scheduleRebuild()" class="field-input font-mono" />
         </label>
         <label class="space-y-1">
-          <span class="text-slate-400">Width (mm)</span>
-          <input id="cu_W" type="number" min="25" max="200" value="60" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-mono" />
+          <span class="text-[#5c6370]">Width (mm)</span>
+          <input id="cu_W" type="number" min="25" max="200" value="60" onchange="scheduleRebuild()" class="field-input font-mono" />
         </label>
         <label class="space-y-1">
-          <span class="text-slate-400">Height (mm)</span>
-          <input id="cu_H" type="number" min="8" max="60" value="18" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-mono" />
+          <span class="text-[#5c6370]">Height (mm)</span>
+          <input id="cu_H" type="number" min="8" max="60" value="18" onchange="scheduleRebuild()" class="field-input font-mono" />
         </label>
       </div>
     </div>
 
     
-    <div class="pt-2 border-t border-slate-800 space-y-3 text-xs">
-      <div id="i_matEyebrow" class="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">2 · LOAD &amp; SINGLE-MATERIAL TPU SPEC</div>
+    <div class="pt-3 border-t border-[#f0f1f4] space-y-3 text-xs">
+      <div id="i_matEyebrow" class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8c94a2] font-medium">02 · LOAD &amp; SINGLE-MATERIAL TPU SPEC</div>
       <label class="block space-y-1">
         <div class="flex justify-between">
-          <span class="text-slate-300 font-semibold" id="i_wtLbl">Body Weight / Load Spec</span>
-          <span id="wtVal" class="font-mono text-sky-300 font-bold">75 kg (736 N)</span>
+          <span class="text-[#5c6370] font-medium" id="i_wtLbl">Body Weight / Load Spec</span>
+          <span id="wtVal" class="font-mono text-[#111318] font-semibold tabular">75 kg (736 N)</span>
         </div>
         <input id="g_weight" type="range" min="42" max="125" step="1" value="75" oninput="updateWeightLabel();scheduleRebuild()" class="w-full" />
       </label>
 
       <div class="grid grid-cols-2 gap-2.5">
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_tpuLbl">Filament / SLS Powder</span>
-          <select id="g_tpu" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+          <span class="text-[#5c6370] font-medium" id="i_tpuLbl">Filament / SLS Powder</span>
+          <select id="g_tpu" onchange="scheduleRebuild()" class="field-input">
             <option value="80A">TPU 80A (Plush 9 MPa)</option>
             <option value="85A" selected>TPU 85A (Balanced 16 MPa)</option>
             <option value="90A">TPU 90A / SLS 88A (24 MPa)</option>
@@ -162,73 +185,73 @@
           </select>
         </label>
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_cellLbl">Gyroid Period (mm)</span>
-          <input id="g_cell" type="number" min="7.0" max="15.0" step="0.5" value="9.5" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-mono" />
+          <span class="text-[#5c6370] font-medium" id="i_cellLbl">Gyroid Period (mm)</span>
+          <input id="g_cell" type="number" min="7.0" max="15.0" step="0.5" value="9.5" onchange="scheduleRebuild()" class="field-input font-mono" />
         </label>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_resLbl">Mesh Resolution</span>
-          <select id="g_res" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+          <span class="text-[#5c6370] font-medium" id="i_resLbl">Mesh Resolution</span>
+          <select id="g_res" onchange="scheduleRebuild()" class="field-input">
             <option value="fast" selected>Interactive Preview (1.6 mm)</option>
             <option value="fine">Production Slicer Fine (1.05 mm)</option>
           </select>
         </label>
         <label class="space-y-1">
-          <span class="text-slate-300 font-semibold" id="i_clinicLbl">Clinic / Client Tag</span>
-          <input id="g_client" type="text" value="Athlete-01" placeholder="Patient / Client ID" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-mono" />
+          <span class="text-[#5c6370] font-medium" id="i_clinicLbl">Clinic / Client Tag</span>
+          <input id="g_client" type="text" value="Athlete-01" placeholder="Patient / Client ID" class="field-input font-mono" />
         </label>
       </div>
 
       <label class="block space-y-1">
-        <span class="text-slate-300 font-semibold" id="i_skinLbl">Outer Comfort / Protective Shell Architecture</span>
-        <select id="g_skin" onchange="scheduleRebuild()" class="w-full bg-slate-950 border border-emerald-500/45 rounded-lg px-2.5 py-1.5 text-emerald-200 font-medium">
+        <span class="text-[#5c6370] font-medium" id="i_skinLbl">Outer Comfort / Protective Shell Architecture</span>
+        <select id="g_skin" onchange="scheduleRebuild()" class="field-input font-medium">
           <option value="perforated" id="i_skinOptPerf" selected>Type-1: Honeycomb Micro-Perforated Skin + Smooth Rim</option>
           <option value="bare" id="i_skinOptBare">Open-Cell Bare Sheet-Gyroid Lattice (No Top Skin)</option>
           <option value="sealed" id="i_skinOptSeal">Type-2: Sealed Wipe-Clean Tactile Skin + Side Vents</option>
         </select>
       </label>
 
-      <button onclick="rebuildLattice()" class="btn w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-sky-400/40 text-sky-200 font-bold text-xs">
+      <button onclick="rebuildLattice()" class="btn w-full py-2 rounded-md bg-[#f5f6f8] hover:bg-[#eceef2] border border-[#dcdfe6] text-[#111318] font-medium text-xs">
         <span id="i_btnRecompute">Recompute Graded Gyroid Mesh</span>
       </button>
     </div>
   </section>
 
   
-  <section class="lg:col-span-5 glass rounded-2xl p-3.5 space-y-3 flex flex-col">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span id="genSpinner" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="stageStatus" class="text-xs font-mono text-slate-300">Ready · 100% Watertight 2-Manifold</span>
+  <section class="lg:col-span-5 studio-card overflow-hidden flex flex-col">
+    <div class="px-4 py-2.5 border-b border-[#e6e8ec] flex flex-wrap items-center justify-between gap-2 bg-white">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="genSpinner" class="w-1.5 h-1.5 rounded-full bg-[#111318] shrink-0"></span>
+        <span id="stageStatus" class="text-[11px] font-mono text-[#5c6370] truncate">Ready · 100% Watertight 2-Manifold</span>
       </div>
-      <div class="flex items-center gap-1 text-[11px]">
-        <button id="cm_wall" onclick="setColorMode('wall')" class="btn px-2 py-1 rounded-lg tab-on border border-slate-700 font-semibold">Wall Thickness</button>
-        <button id="cm_sls" onclick="setColorMode('sls')" class="btn px-2 py-1 rounded-lg border border-slate-700 text-slate-300 font-semibold">Matte SLS Black</button>
+      <div class="flex items-center bg-[#f3f4f6] rounded-md p-0.5 border border-[#e6e8ec] text-[11px] font-medium">
+        <button id="cm_sls" onclick="setColorMode('sls')" class="btn px-2.5 py-0.5 rounded tab-on">Matte SLS</button>
+        <button id="cm_wall" onclick="setColorMode('wall')" class="btn px-2.5 py-0.5 rounded text-[#5c6370]">Wall Map</button>
       </div>
     </div>
 
-    <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 h-[400px] sm:h-[440px]">
+    <div class="relative bg-[#f1f2f4] h-[420px] sm:h-[460px]">
       <canvas id="glCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
       
-      <div class="absolute top-2.5 left-2.5 pointer-events-none rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5 text-[10.5px] font-mono space-y-0.5">
-        <div class="text-emerald-300 font-bold" id="hudTitle">CUSTOM ORTHOPEDIC INSOLE · EU 42</div>
-        <div class="text-slate-400" id="hudMesh">0 tris · 0.0 g · Watertight Manifold</div>
+      <div class="absolute top-3 left-3 pointer-events-none rounded-md bg-white/90 backdrop-blur-sm border border-[#e6e8ec] px-2.5 py-1.5 text-[10.5px] font-mono space-y-0.5">
+        <div class="text-[#111318] font-semibold" id="hudTitle">CUSTOM ORTHOPEDIC INSOLE · EU 42</div>
+        <div class="text-[#5c6370] tabular" id="hudMesh">0 tris · 0.0 g · Watertight Manifold</div>
       </div>
       
-      <div id="hudLegend" class="absolute bottom-2.5 left-2.5 right-2.5 pointer-events-none rounded-lg bg-slate-950/80 border border-slate-800 px-3 py-1.5 flex items-center justify-between gap-3 text-[10px] font-mono">
-        <span class="text-sky-300">Plush Core 0.65 mm</span>
-        <div class="flex-1 h-2 rounded-full" style="background: linear-gradient(90deg, #3b82f6, #10b981, #eab308, #ef4444);"></div>
-        <span class="text-rose-300">Stiff Cradle 2.45 mm</span>
+      <div id="hudLegend" class="hidden absolute bottom-3 left-3 right-3 pointer-events-none rounded-md bg-white/92 backdrop-blur-sm border border-[#e6e8ec] px-3 py-1.5 flex items-center justify-between gap-3 text-[10px] font-mono">
+        <span class="text-[#5c6370]">Plush Core 0.65 mm</span>
+        <div class="flex-1 h-1.5 rounded-full" style="background: linear-gradient(90deg, #5c96ce, #44ae9a, #e4ac4a, #cc4e48);"></div>
+        <span class="text-[#111318] font-medium">Stiff Cradle 2.45 mm</span>
       </div>
     </div>
 
     
-    <div class="rounded-xl bg-slate-900/85 border border-slate-800 px-3 py-2 flex items-center gap-3 text-xs">
-      <span class="font-mono text-[11px] text-sky-300 whitespace-nowrap" id="i_sliceLbl">X-Ray Cutaway</span>
+    <div class="px-4 py-2.5 border-t border-[#e6e8ec] bg-white flex items-center gap-3 text-xs">
+      <span class="font-mono text-[11px] text-[#5c6370] whitespace-nowrap" id="i_sliceLbl">X-Ray Cutaway</span>
       <input id="sliceSlider" type="range" min="0" max="100" value="100" oninput="updateSlice(this.value)" class="flex-1" />
-      <span id="sliceVal" class="font-mono text-[11px] text-slate-300 w-10 text-right">100%</span>
+      <span id="sliceVal" class="font-mono text-[11px] text-[#111318] font-medium w-10 text-right tabular">100%</span>
     </div>
   </section>
 
@@ -236,62 +259,62 @@
   <section class="lg:col-span-3 space-y-3.5">
 
     
-    <div class="glass rounded-2xl p-4 space-y-3">
+    <div class="studio-card p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold" id="i_kpiEyebrow">3 · CONTACT PHYSICS &amp; QA</span>
-        <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold" id="kpiDrop">-63.8% Peak</span>
+        <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8c94a2] font-medium" id="i_kpiEyebrow">03 · CONTACT PHYSICS &amp; QA</span>
+        <span class="px-2 py-0.5 rounded bg-[#f5f6f8] border border-[#e6e8ec] text-[#111318] font-mono text-[10.5px] font-semibold tabular" id="kpiDrop">-63.8% Peak</span>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
-          <div class="text-[10px] text-slate-400">Uniform Peak</div>
-          <div id="kpiUniP" class="text-sm font-bold text-rose-400 line-through">542 kPa</div>
+      <div class="grid grid-cols-2 gap-2 text-xs font-mono tabular">
+        <div class="rounded-md bg-[#fafafa] border border-[#e6e8ec] p-2.5">
+          <div class="text-[10px] text-[#8c94a2]">Uniform Peak</div>
+          <div id="kpiUniP" class="text-sm font-semibold text-[#8c94a2] line-through mt-0.5">542 kPa</div>
         </div>
-        <div class="rounded-xl bg-slate-900/90 border border-emerald-500/30 p-2.5">
-          <div class="text-[10px] text-slate-400">FlexForge Peak</div>
-          <div id="kpiOptP" class="text-sm font-bold text-emerald-300">196 kPa</div>
+        <div class="rounded-md bg-[#fafafa] border border-[#111318]/20 p-2.5">
+          <div class="text-[10px] text-[#5c6370]">FlexForge Peak</div>
+          <div id="kpiOptP" class="text-sm font-semibold text-[#111318] mt-0.5">196 kPa</div>
         </div>
-        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
-          <div class="text-[10px] text-slate-400">TPU Mass / Cost</div>
-          <div id="kpiMass" class="text-xs font-bold text-white">68.4 g · $2.19</div>
+        <div class="rounded-md bg-[#fafafa] border border-[#e6e8ec] p-2.5">
+          <div class="text-[10px] text-[#8c94a2]">TPU Mass / Cost</div>
+          <div id="kpiMass" class="text-xs font-semibold text-[#111318] mt-0.5">68.4 g · $2.19</div>
         </div>
-        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
-          <div class="text-[10px] text-slate-400">Wall Range</div>
-          <div id="kpiWalls" class="text-xs font-bold text-sky-300">0.68–2.38 mm</div>
+        <div class="rounded-md bg-[#fafafa] border border-[#e6e8ec] p-2.5">
+          <div class="text-[10px] text-[#8c94a2]">Wall Range</div>
+          <div id="kpiWalls" class="text-xs font-semibold text-[#111318] mt-0.5">0.68–2.38 mm</div>
         </div>
       </div>
     </div>
 
     
-    <div class="glass rounded-2xl p-4 space-y-2.5 border-emerald-400/35">
-      <div class="text-[10px] font-mono uppercase tracking-wider text-sky-300 font-bold" id="i_expEyebrow">4A · DIGITAL SLICER EXPORT (STL / 3MF)</div>
+    <div class="studio-card p-4 space-y-2.5">
+      <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8c94a2] font-medium" id="i_expEyebrow">04A · DIGITAL SLICER EXPORT</div>
 
-      <button onclick="exportCustomMesh('stl')" class="btn w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20">
+      <button onclick="exportCustomMesh('stl')" class="btn w-full py-2.5 px-3 rounded-md bg-[#111318] hover:bg-[#232730] text-white font-medium text-xs">
         <span id="i_btnExpStl">Export Custom Watertight .STL</span>
       </button>
-      <button onclick="exportCustomMesh('3mf')" class="btn w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-400/40 text-emerald-200 font-bold text-xs">
+      <button onclick="exportCustomMesh('3mf')" class="btn w-full py-2 px-3 rounded-md bg-white hover:bg-[#f6f7f9] border border-[#dcdfe6] text-[#111318] font-medium text-xs">
         <span id="i_btnExp3mf">Export Bambu / Prusa Native .3MF</span>
       </button>
-      <button onclick="openQaReport()" class="btn w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs">
+      <button onclick="openQaReport()" class="btn w-full py-2 px-3 rounded-md bg-[#fafafa] hover:bg-[#f1f2f5] border border-[#e6e8ec] text-[#5c6370] hover:text-[#111318] font-medium text-xs">
         <span id="i_btnQaPdf">Clinic White-Label QA Report (PDF)</span>
       </button>
 
-      <div class="pt-1 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
-        <button onclick="exportFreeSwatchNow()" class="text-emerald-300 hover:underline font-semibold">Free Swatch .STL ($0)</button>
-        <button onclick="openModal('licModal')" class="text-amber-300 hover:underline font-mono">Enter License Key</button>
+      <div class="pt-2 border-t border-[#f0f1f4] flex items-center justify-between text-[11px]">
+        <button onclick="exportFreeSwatchNow()" class="text-[#111318] hover:underline font-medium">Free Swatch .STL ($0)</button>
+        <button onclick="openModal('licModal')" class="text-[#5c6370] hover:text-[#111318] font-mono">License Key</button>
       </div>
     </div>
 
     
-    <div class="glass rounded-2xl p-4 space-y-2.5 border-sky-400/35 bg-sky-950/15">
+    <div class="studio-card p-4 space-y-2.5 bg-[#fafafa]">
       <div class="flex items-center justify-between">
-        <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold" id="i_slsEyebrow">4B · NO 3D PRINTER? WE PRINT &amp; SHIP</span>
-        <span class="text-[10px] font-mono text-sky-300">SLS TPU 88A</span>
+        <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#5c6370] font-medium" id="i_slsEyebrow">04B · SLS PRINT &amp; SHIP</span>
+        <span class="text-[10px] font-mono text-[#8c94a2]">SLS TPU 88A</span>
       </div>
-      <p id="i_slsDesc" class="text-[11.5px] text-slate-300 leading-relaxed">
+      <p id="i_slsDesc" class="text-[11.5px] text-[#5c6370] leading-relaxed">
         Industrial laser-sintered matte black TPU 88A printed directly from your custom lattice above &amp; shipped worldwide in 5–8 days.
       </p>
-      <button onclick="openSlsOrderModal()" class="btn w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/15">
+      <button onclick="openSlsOrderModal()" class="btn w-full py-2.5 px-3 rounded-md bg-white hover:bg-[#f1f2f5] border border-[#111318] text-[#111318] font-semibold text-xs">
         <span id="slsBtnLabel">Order Physical SLS Pair ($139 Shipped) →</span>
       </button>
     </div>
@@ -300,107 +323,107 @@
 </main>
 
 
-<div id="licModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="glass rounded-2xl max-w-md w-full p-5 space-y-4 border-emerald-400/40">
+<div id="licModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white border border-[#e6e8ec] rounded-lg max-w-md w-full p-5 space-y-4 shadow-xl">
     <div class="flex items-center justify-between">
-      <h3 class="text-base font-black text-white">Activate FlexForge Studio Pro / Clinic</h3>
-      <button onclick="closeModal('licModal')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      <h3 class="text-sm font-semibold text-[#111318]">Activate FlexForge Studio Pro / Clinic</h3>
+      <button onclick="closeModal('licModal')" class="text-[#8c94a2] hover:text-[#111318] text-base leading-none">✕</button>
     </div>
-    <p class="text-xs text-slate-300 leading-relaxed">
-      Unlock unlimited full-resolution watertight <b>.STL</b> &amp; <b>.3MF</b> custom exports and white-label Clinic QA PDF certificates. Any Gumroad Pro Pack ($19) or Custom Pilot ($79) license key / receipt works instantly.
+    <p class="text-xs text-[#5c6370] leading-relaxed">
+      Unlock unlimited full-resolution watertight <b class="text-[#111318]">.STL</b> &amp; <b class="text-[#111318]">.3MF</b> custom exports and white-label Clinic QA PDF certificates. Any Gumroad Pro Pack ($19) or Custom Pilot ($79) license key works instantly.
     </p>
-    <div class="space-y-2 text-xs">
+    <div class="space-y-2.5 text-xs">
       <label class="block space-y-1">
-        <span class="text-slate-300 font-semibold">Gumroad License Key</span>
-        <input id="licInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono" />
+        <span class="text-[#5c6370] font-medium">Gumroad License Key</span>
+        <input id="licInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" class="field-input font-mono" />
       </label>
       <label class="block space-y-1">
-        <span class="text-slate-400">FlexForge License Tier</span>
-        <select id="licPermalink" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 font-mono text-[11px]">
+        <span class="text-[#5c6370] font-medium">FlexForge License Tier</span>
+        <select id="licPermalink" class="field-input font-mono text-[11px]">
           <option value="flexforge-studio-pro" selected>flexforge-studio-pro ($19/mo Pro · $99/mo Clinic SaaS)</option>
           <option value="flexforge-blender-addon">flexforge-blender-addon ($39/$129 Lattice Pro)</option>
           <option value="flexforge-all6-tpu-pack">flexforge-all6-tpu-pack ($19 Early-Bird Pro Pack)</option>
           <option value="flexforge-custom-scan-stl">flexforge-custom-scan-stl ($79 Custom Pilot)</option>
         </select>
       </label>
-      <details class="pt-1 text-[11px] text-slate-400">
-        <summary class="cursor-pointer hover:text-sky-300">Optional: Connect Dedicated FastAPI GPU Clinic Server</summary>
-        <input id="gpuEndpoint" type="text" placeholder="https://your-modal-gpu.modal.run (optional)" class="mt-1.5 w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono" />
+      <details class="pt-1 text-[11px] text-[#8c94a2]">
+        <summary class="cursor-pointer hover:text-[#111318]">Optional: Connect Dedicated FastAPI GPU Clinic Server</summary>
+        <input id="gpuEndpoint" type="text" placeholder="https://your-modal-gpu.modal.run (optional)" class="mt-1.5 field-input font-mono text-[11px]" />
       </details>
-      <div id="licMsg" class="text-xs font-mono text-amber-300 min-h-[18px]"></div>
+      <div id="licMsg" class="text-xs font-mono text-[#5c6370] min-h-[18px]"></div>
     </div>
     <div class="flex flex-col sm:flex-row gap-2">
-      <button onclick="verifyGumroadKey()" class="btn flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">Verify &amp; Unlock Pro</button>
-      <a href="https://lhxplorer3.gumroad.com/l/flexforge-studio-pro" target="_blank" rel="noopener noreferrer" class="btn py-2.5 px-3.5 rounded-xl bg-slate-800 border border-emerald-400/45 text-emerald-300 font-bold text-xs text-center">Get Pro Key ($19/mo) ↗</a>
+      <button onclick="verifyGumroadKey()" class="btn flex-1 py-2.5 rounded-md bg-[#111318] text-white font-medium text-xs">Verify &amp; Unlock Pro</button>
+      <a href="https://lhxplorer3.gumroad.com/l/flexforge-studio-pro" target="_blank" rel="noopener noreferrer" class="btn py-2.5 px-3.5 rounded-md bg-white border border-[#dcdfe6] text-[#111318] font-medium text-xs text-center">Get Pro Key ($19/mo) ↗</a>
     </div>
-    <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+    <div class="pt-2.5 border-t border-[#f0f1f4] flex items-center justify-between text-[11px] text-[#8c94a2]">
       <span>Want to test slicer compatibility first?</span>
-      <button onclick="closeModal('licModal');exportFreeSwatchNow()" class="text-emerald-300 font-bold hover:underline">Download Free Swatch .STL →</button>
+      <button onclick="closeModal('licModal');exportFreeSwatchNow()" class="text-[#111318] font-medium hover:underline">Free Swatch .STL →</button>
     </div>
   </div>
 </div>
 
 
-<div id="slsModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="glass rounded-2xl max-w-lg w-full p-5 space-y-4 border-amber-400/45">
+<div id="slsModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white border border-[#e6e8ec] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-xl">
     <div class="flex items-center justify-between">
-      <h3 class="text-base font-black text-white">Order Custom SLS-Printed TPU Product (Worldwide Direct-Ship)</h3>
-      <button onclick="closeModal('slsModal')" class="text-slate-400 hover:text-white text-lg">✕</button>
+      <h3 class="text-sm font-semibold text-[#111318]">Order Custom SLS-Printed TPU Product (Worldwide Direct-Ship)</h3>
+      <button onclick="closeModal('slsModal')" class="text-[#8c94a2] hover:text-[#111318] text-base leading-none">✕</button>
     </div>
-    <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 text-xs space-y-1 font-mono">
-      <div class="text-amber-300 font-bold" id="slsSpecHeader">CUSTOM SLS SPEC · FF-SLS-42R-75KG</div>
-      <div class="text-slate-300" id="slsSpecBody">Industrial Laser-Sintered TPU 88A (Vapor-Smoothed Matte Black) · Tracked DHL/FedEx/SF Air (5–8 Business Days)</div>
+    <div class="rounded-md bg-[#fafafa] border border-[#e6e8ec] p-3 text-xs space-y-1 font-mono">
+      <div class="text-[#111318] font-semibold" id="slsSpecHeader">CUSTOM SLS SPEC · FF-SLS-42R-75KG</div>
+      <div class="text-[#5c6370]" id="slsSpecBody">Industrial Laser-Sintered TPU 88A (Vapor-Smoothed Matte Black) · Tracked DHL/FedEx/SF Air (5–8 Business Days)</div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-      <input id="slsName" type="text" placeholder="Full Shipping Name *" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
-      <input id="slsEmail" type="email" placeholder="Email for Tracking *" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+      <input id="slsName" type="text" placeholder="Full Shipping Name *" class="field-input" />
+      <input id="slsEmail" type="email" placeholder="Email for Tracking *" class="field-input" />
     </div>
-    <textarea id="slsAddr" rows="2" placeholder="Shipping Address (Country, City, Street, Postal Code) *" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"></textarea>
-    <pre id="slsBriefOut" class="hidden text-[10.5px] font-mono bg-slate-950 border border-emerald-500/40 rounded-lg p-2.5 text-emerald-200 whitespace-pre-wrap max-h-32 overflow-y-auto"></pre>
+    <textarea id="slsAddr" rows="2" placeholder="Shipping Address (Country, City, Street, Postal Code) *" class="field-input text-xs"></textarea>
+    <pre id="slsBriefOut" class="hidden text-[10.5px] font-mono bg-[#fafafa] border border-[#e6e8ec] rounded-md p-2.5 text-[#111318] whitespace-pre-wrap max-h-32 overflow-y-auto"></pre>
     <div class="flex flex-col sm:flex-row gap-2">
-      <button onclick="submitSlsOrder(true)" class="btn flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">Copy Spec &amp; Send Order via LinkedIn / Checkout ↗</button>
-      <button onclick="submitSlsOrder(false)" class="btn py-2.5 px-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs">Copy Spec Only</button>
+      <button onclick="submitSlsOrder(true)" class="btn flex-1 py-2.5 rounded-md bg-[#111318] text-white font-medium text-xs">Copy Spec &amp; Send Order via LinkedIn / Checkout ↗</button>
+      <button onclick="submitSlsOrder(false)" class="btn py-2.5 px-3 rounded-md bg-white border border-[#dcdfe6] text-[#111318] font-medium text-xs">Copy Spec Only</button>
     </div>
   </div>
 </div>
 
 
-<div id="qaPrintModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 overflow-y-auto p-4 sm:p-8">
-  <div class="max-w-3xl mx-auto bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
-    <div class="flex items-start justify-between border-b-2 border-slate-900 pb-4">
+<div id="qaPrintModal" class="hidden fixed inset-0 z-50 bg-black/50 overflow-y-auto p-4 sm:p-8">
+  <div class="max-w-3xl mx-auto bg-white text-[#111318] border border-[#e6e8ec] rounded-lg p-6 sm:p-8 shadow-2xl space-y-5">
+    <div class="flex items-start justify-between border-b-2 border-[#111318] pb-4">
       <div>
-        <div class="text-xs font-mono uppercase tracking-widest text-emerald-700 font-bold">FLEXFORGE-TPMS · BIOMECHANICAL &amp; METAMATERIAL QA CERTIFICATE</div>
-        <h2 class="text-xl font-black text-slate-900 mt-1" id="qaDocTitle">Custom Contact-Optimized Sheet-Gyroid Report</h2>
+        <div class="text-[11px] font-mono uppercase tracking-widest text-[#5c6370] font-semibold">FLEXFORGE · BIOMECHANICAL &amp; METAMATERIAL QA CERTIFICATE</div>
+        <h2 class="text-xl font-semibold text-[#111318] mt-1" id="qaDocTitle">Custom Contact-Optimized Sheet-Gyroid Report</h2>
       </div>
-      <div class="text-right font-mono text-xs text-slate-600">
+      <div class="text-right font-mono text-xs text-[#5c6370]">
         <div id="qaDocId">ID: FF-2026-001</div>
-        <div id="qaDocDate">2026-12-17</div>
+        <div id="qaDocDate">2026-12-18</div>
       </div>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-      <div class="p-3 rounded-lg bg-slate-100"><div class="text-slate-500">Client / Patient</div><div id="qaClient" class="font-bold text-slate-900 text-sm mt-0.5">Athlete-01</div></div>
-      <div class="p-3 rounded-lg bg-slate-100"><div class="text-slate-500">Load / Mass Spec</div><div id="qaLoad" class="font-bold text-slate-900 text-sm mt-0.5">75 kg (736 N)</div></div>
-      <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200"><div class="text-emerald-700">Peak Stress Drop</div><div id="qaDrop" class="font-bold text-emerald-800 text-sm mt-0.5">-63.8% vs Uniform</div></div>
-      <div class="p-3 rounded-lg bg-slate-100"><div class="text-slate-500">Single Material</div><div id="qaMat" class="font-bold text-slate-900 text-sm mt-0.5">TPU 85A · 68.4 g</div></div>
+      <div class="p-3 rounded-md bg-[#fafafa] border border-[#e6e8ec]"><div class="text-[#8c94a2]">Client / Patient</div><div id="qaClient" class="font-semibold text-[#111318] text-sm mt-0.5">Athlete-01</div></div>
+      <div class="p-3 rounded-md bg-[#fafafa] border border-[#e6e8ec]"><div class="text-[#8c94a2]">Load / Mass Spec</div><div id="qaLoad" class="font-semibold text-[#111318] text-sm mt-0.5">75 kg (736 N)</div></div>
+      <div class="p-3 rounded-md bg-[#fafafa] border border-[#111318]"><div class="text-[#5c6370]">Peak Stress Drop</div><div id="qaDrop" class="font-semibold text-[#111318] text-sm mt-0.5">-63.8% vs Uniform</div></div>
+      <div class="p-3 rounded-md bg-[#fafafa] border border-[#e6e8ec]"><div class="text-[#8c94a2]">Single Material</div><div id="qaMat" class="font-semibold text-[#111318] text-sm mt-0.5">TPU 85A · 68.4 g</div></div>
     </div>
     <table class="w-full text-xs border-collapse">
       <thead>
-        <tr class="bg-slate-900 text-white text-left">
+        <tr class="bg-[#111318] text-white text-left">
           <th class="p-2.5">Engineering Metric</th>
           <th class="p-2.5">Uniform TPU Baseline</th>
           <th class="p-2.5">FlexForge Contact-Graded</th>
           <th class="p-2.5">Improvement / Spec</th>
         </tr>
       </thead>
-      <tbody id="qaTableBody" class="divide-y divide-slate-200 font-mono"></tbody>
+      <tbody id="qaTableBody" class="divide-y divide-[#e6e8ec] font-mono"></tbody>
     </table>
-    <div class="rounded-xl bg-slate-100 p-4 text-xs space-y-1">
-      <div class="font-bold text-slate-900">Recommended FDM / SLS Manufacturing Parameters (Zero Supports)</div>
-      <div id="qaSlicerLine" class="font-mono text-slate-700">Nozzle: 0.4 mm · Layer: 0.20 mm · Walls: 2 perimeters · Infill: 100% inside lattice walls · Supports: OFF</div>
+    <div class="rounded-md bg-[#fafafa] border border-[#e6e8ec] p-4 text-xs space-y-1">
+      <div class="font-semibold text-[#111318]">Recommended FDM / SLS Manufacturing Parameters (Zero Supports)</div>
+      <div id="qaSlicerLine" class="font-mono text-[#5c6370]">Nozzle: 0.4 mm · Layer: 0.20 mm · Walls: 2 perimeters · Infill: 100% inside lattice walls · Supports: OFF</div>
     </div>
     <div class="no-print flex justify-end gap-2 pt-2">
-      <button onclick="window.print()" class="btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">Print / Save as PDF</button>
-      <button onclick="closeModal('qaPrintModal')" class="btn px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs">Close</button>
+      <button onclick="window.print()" class="btn px-4 py-2 rounded-md bg-[#111318] text-white font-medium text-xs">Print / Save as PDF</button>
+      <button onclick="closeModal('qaPrintModal')" class="btn px-4 py-2 rounded-md bg-[#f3f4f6] text-[#111318] font-medium text-xs">Close</button>
     </div>
   </div>
 </div>
@@ -421,7 +444,7 @@ const TPU_SPECS = {
 };
 let appMode = 'insole';
 let appLang = 'en';
-let colorMode = 'wall';
+let colorMode = 'sls';
 let sliceRatio = 1.0;
 let proUnlocked = false;
 let uploadedBounds = null;
@@ -436,8 +459,8 @@ for (const k of ['insole', 'saddle', 'custom']) {
 document.getElementById('ctrl_' + k).classList.toggle('hidden', k !== m);
 const tb = document.getElementById('tab_' + k);
 tb.className = k === m
-? 'btn rounded-xl border py-2 px-2 text-center tab-on'
-: 'btn rounded-xl border border-slate-700 py-2 px-2 text-center text-slate-300';
+? 'btn rounded-md border py-2 px-2 text-center tab-on'
+: 'btn rounded-md border py-2 px-2 text-center tab-off';
 }
 const slsLbl = document.getElementById('slsBtnLabel');
 if (m === 'insole') slsLbl.textContent = appLang === 'zh' ? '定制 SLS 实物鞋垫一对 ($139 包邮) →' : 'Order Physical SLS Insole Pair ($139) →';
@@ -977,10 +1000,10 @@ uniform vec2 uWallRange;
 out vec4 fragColor;
 vec3 turboRamp(float t) {
 t = clamp(t, 0.0, 1.0);
-vec3 c0 = vec3(0.18, 0.45, 0.96);
-vec3 c1 = vec3(0.06, 0.78, 0.54);
-vec3 c2 = vec3(0.95, 0.76, 0.12);
-vec3 c3 = vec3(0.94, 0.25, 0.24);
+vec3 c0 = vec3(0.36, 0.59, 0.81);
+vec3 c1 = vec3(0.27, 0.68, 0.60);
+vec3 c2 = vec3(0.89, 0.67, 0.29);
+vec3 c3 = vec3(0.80, 0.31, 0.28);
 if (t < 0.34) return mix(c0, c1, t / 0.34);
 if (t < 0.68) return mix(c1, c2, (t - 0.34) / 0.34);
 return mix(c2, c3, (t - 0.68) / 0.32);
@@ -990,12 +1013,12 @@ if (vPos.x > uClipX) discard;
 vec3 N = normalize(gl_FrontFacing ? vNrm : -vNrm);
 vec3 L1 = normalize(vec3(0.45, -0.55, 0.85));
 vec3 L2 = normalize(vec3(-0.6, 0.5, 0.35));
-float diff = max(dot(N, L1), 0.0) * 0.72 + max(dot(N, L2), 0.0) * 0.28;
-float hemi = 0.32 + 0.14 * N.z;
+float diff = max(dot(N, L1), 0.0) * 0.68 + max(dot(N, L2), 0.0) * 0.26;
+float hemi = 0.38 + 0.14 * N.z;
 float t = (vWall - uWallRange.x) / max(0.15, uWallRange.y - uWallRange.x);
-vec3 base = uColorMode == 1 ? vec3(0.17, 0.19, 0.23) : turboRamp(t);
-if (!gl_FrontFacing) base *= 0.78;
-vec3 col = base * (hemi + diff) + vec3(0.10) * pow(max(dot(N, normalize(L1 + vec3(0,0,1))), 0.0), 18.0);
+vec3 base = uColorMode == 1 ? vec3(0.20, 0.22, 0.26) : turboRamp(t);
+if (!gl_FrontFacing) base *= 0.80;
+vec3 col = base * (hemi + diff) + vec3(0.11) * pow(max(dot(N, normalize(L1 + vec3(0,0,1))), 0.0), 20.0);
 fragColor = vec4(col, 1.0);
 }`;
 const compile = (type, src) => {
@@ -1084,7 +1107,7 @@ const dpr = Math.min(window.devicePixelRatio || 1, 2);
 const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
 if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
 gl.viewport(0, 0, w, h);
-gl.ClearColor ? gl.ClearColor(0.015, 0.03, 0.09, 1) : gl.clearColor(0.015, 0.03, 0.09, 1);
+gl.clearColor(0.945, 0.949, 0.957, 1.0);
 gl.enable(gl.DEPTH_TEST);
 gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 const cz = (currentMesh.lo[2] + currentMesh.hi[2]) * 0.45;
@@ -1105,8 +1128,8 @@ gl.drawArrays(gl.TRIANGLES, 0, currentMesh.triCount * 3);
 }
 function setColorMode(m) {
 colorMode = m;
-document.getElementById('cm_wall').className = m === 'wall' ? 'btn px-2 py-1 rounded-lg tab-on border font-semibold' : 'btn px-2 py-1 rounded-lg border border-slate-700 text-slate-300 font-semibold';
-document.getElementById('cm_sls').className  = m === 'sls'  ? 'btn px-2 py-1 rounded-lg tab-on border font-semibold' : 'btn px-2 py-1 rounded-lg border border-slate-700 text-slate-300 font-semibold';
+document.getElementById('cm_sls').className  = m === 'sls'  ? 'btn px-2.5 py-0.5 rounded tab-on' : 'btn px-2.5 py-0.5 rounded text-[#5c6370]';
+document.getElementById('cm_wall').className = m === 'wall' ? 'btn px-2.5 py-0.5 rounded tab-on' : 'btn px-2.5 py-0.5 rounded text-[#5c6370]';
 document.getElementById('hudLegend').classList.toggle('hidden', m === 'sls');
 drawScene();
 }
@@ -1156,8 +1179,8 @@ document.getElementById('kpiWalls').textContent = `${mesh.wMin.toFixed(2)}–${m
 function refreshLicenseUI() {
 const b = document.getElementById('licBadge');
 if (proUnlocked) {
-b.className = 'btn px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[11px] font-bold';
-document.getElementById('i_licStatus').textContent = appLang === 'zh' ? 'Pro 已激活 · 无限水密导出' : 'Pro Active · Unlimited Export';
+b.className = 'btn px-2.5 py-1.5 rounded-md bg-[#111318] border border-[#111318] text-white font-mono text-[11px] font-medium';
+document.getElementById('i_licStatus').textContent = appLang === 'zh' ? 'Pro 已激活 · 无限导出' : 'Pro Active · Unlimited';
 }
 }
 const GUMROAD_PRODUCT_IDS = {
@@ -1196,16 +1219,16 @@ if (data && data.success) {
 proUnlocked = true;
 try { localStorage.setItem('ff_studio_pro_v1', 'true'); } catch (_) {}
 refreshLicenseUI();
-msg.className = 'text-xs font-mono text-emerald-300';
+msg.className = 'text-xs font-mono text-[#15803d]';
 msg.textContent = `✓ License verified (uses: ${data.uses || 1}). Full STL/3MF and Clinic QA PDF unlocked.`;
 setTimeout(() => closeModal('licModal'), 900);
 return;
 }
 }
-msg.className = 'text-xs font-mono text-rose-400';
+msg.className = 'text-xs font-mono text-[#b91c1c]';
 msg.textContent = (lastData && lastData.message) ? `Gumroad: ${lastData.message}` : 'Invalid Gumroad license key.';
 } catch (err) {
-msg.className = 'text-xs font-mono text-rose-400';
+msg.className = 'text-xs font-mono text-[#b91c1c]';
 msg.textContent = 'Network error reaching Gumroad API. Please check connection.';
 }
 }
@@ -1283,7 +1306,7 @@ bare: 'Open-Cell Bare Sheet-Gyroid Lattice',
 sealed: 'Type-2 Sealed Wipe-Clean Tactile Skin + Side Vents',
 };
 document.getElementById('qaTableBody').innerHTML = `
-<tr><td class="p-2.5">Peak Contact Pressure</td><td class="p-2.5">${m.uniPeak} kPa</td><td class="p-2.5 font-bold text-emerald-700">${m.optPeak} kPa</td><td class="p-2.5 font-bold text-emerald-700">-${m.dropPct}%</td></tr>
+<tr><td class="p-2.5">Peak Contact Pressure</td><td class="p-2.5">${m.uniPeak} kPa</td><td class="p-2.5 font-bold text-[#111318]">${m.optPeak} kPa</td><td class="p-2.5 font-bold text-[#15803d]">-${m.dropPct}%</td></tr>
 <tr><td class="p-2.5">Outer Shell Architecture</td><td class="p-2.5">Bare Cut Blades</td><td class="p-2.5 font-bold">${skinLabelMap[m.skinMode || 'perforated']}</td><td class="p-2.5">Zero Hammock / Smooth Edge</td></tr>
 <tr><td class="p-2.5">Sheet-Gyroid Wall Thickness</td><td class="p-2.5">1.42 mm (constant)</td><td class="p-2.5 font-bold">${currentMesh.wMin.toFixed(2)} – ${currentMesh.wMax.toFixed(2)} mm</td><td class="p-2.5">Continuous Graded</td></tr>
 <tr><td class="p-2.5">Manifold Mesh Triangles</td><td class="p-2.5">—</td><td class="p-2.5">${currentMesh.triCount.toLocaleString()} tris</td><td class="p-2.5">100% Watertight</td></tr>
@@ -1360,8 +1383,8 @@ i_slsDesc: '按上方生成的专属渐变晶格，采用工业级 SLS 激光烧
 };
 function setLang(l) {
 appLang = l;
-document.getElementById('btnEN').className = l === 'en' ? 'btn px-2 py-1 rounded-md bg-sky-500/30 text-sky-200' : 'btn px-2 py-1 rounded-md text-slate-400';
-document.getElementById('btnZH').className = l === 'zh' ? 'btn px-2 py-1 rounded-md bg-sky-500/30 text-sky-200' : 'btn px-2 py-1 rounded-md text-slate-400';
+document.getElementById('btnEN').className = l === 'en' ? 'btn px-2.5 py-0.5 rounded bg-white text-[#111318]' : 'btn px-2.5 py-0.5 rounded text-[#5c6370]';
+document.getElementById('btnZH').className = l === 'zh' ? 'btn px-2.5 py-0.5 rounded bg-white text-[#111318]' : 'btn px-2.5 py-0.5 rounded text-[#5c6370]';
 for (const [k, v] of Object.entries(I18N_STUDIO[l])) {
 const el = document.getElementById(k);
 if (el) el.textContent = v;
