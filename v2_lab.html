@@ -1,173 +1,219 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>FlexForge V2 · Multi-Resolution 3D Contact &amp; Metamaterial Lab (Up to 901,748 Elements)</title>
-<meta name="description" content="Multi-resolution 3D graded TPU lattice frictional contact, 5.42 m/s crash impact, outer-skin comfort architecture, and strut self-contact validation powered by FlexForge V2 Physics Core." />
+<title>FlexForge V2 · 4-Layer Soft-Tissue &amp; 3D Contact Lab</title>
+<meta name="description" content="Interactive light-studio 3D biomechanical soft-tissue contact, human pressure distribution mapping, outer-skin comfort architecture, and multi-resolution graded TPU validation powered by FlexForge V2 Physics Core." />
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  html, body { margin: 0; padding: 0; background: #020617; color: #f8fafc; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  .glass { background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.18); }
-  .card-on { background: rgba(14, 165, 233, 0.16); border-color: rgba(56, 189, 248, 0.65); }
-  .tier-on { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.70); color: #a7f3d0; }
-  .btn { transition: all 130ms ease; cursor: pointer; }
-  .btn:hover { filter: brightness(1.12); }
-  input[type=range] { accent-color: #10b981; }
+  :root {
+    --bg: #f3f5f8;
+    --panel: #ffffff;
+    --sub: #f8f9fb;
+    --line: #dde2ea;
+    --line-soft: #eaeef4;
+    --ink: #161a20;
+    --ink-2: #525c6a;
+    --ink-3: #838e9e;
+    --teal: #0f766e;
+    --teal-bg: #eef8f6;
+    --teal-line: #a7dbd3;
+    --warn: #b42318;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .studio-card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .prod-tab {
+    background: var(--panel);
+    border-bottom: 2px solid transparent;
+    transition: background-color 120ms ease, border-color 120ms ease;
+    cursor: pointer;
+  }
+  .prod-tab:hover { background: #f8fafc; }
+  .prod-tab-on {
+    background: #f4fbf9 !important;
+    border-bottom: 2px solid var(--teal) !important;
+  }
+  .tier-pill { transition: all 120ms ease; cursor: pointer; }
+  .tier-on { background: var(--ink); color: #ffffff !important; border-color: var(--ink) !important; }
+  .tier-row-on { background: var(--teal-bg); border-color: var(--teal-line) !important; border-left: 3px solid var(--teal) !important; }
+  .btn { transition: all 120ms ease; cursor: pointer; }
+  .btn:hover { background-color: #f1f4f8; }
+  .btn-dark { background: #181c22; color: #ffffff; border: 1px solid #181c22; transition: all 120ms ease; cursor: pointer; }
+  .btn-dark:hover { background: #2b323c; }
+  .btn-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-line); transition: all 120ms ease; cursor: pointer; }
+  .btn-teal:hover { background: #e1f4f0; }
+  input[type=range] { accent-color: #0f766e; }
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col text-[#161a20]">
 
-<header class="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/95 backdrop-blur-md">
-  <div class="max-w-[1500px] mx-auto px-4 h-14 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3 min-w-0">
-      <a href="./index.html" id="navBackHub" class="btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300 hover:text-white whitespace-nowrap">← Showcase Hub</a>
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] font-bold">V2 MULTI-RES</span>
-        <span class="font-extrabold text-xs sm:text-sm tracking-tight text-white truncate">FlexForge V2 · 3D Contact &amp; Metamaterial Lab</span>
+<header class="sticky top-0 z-30 border-b border-[#dde2ea] bg-white/95 backdrop-blur-sm">
+  <div class="max-w-[1520px] mx-auto px-5 h-14 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5 min-w-0">
+      <a href="./index.html" id="navBackHub" class="btn px-2.5 py-1 rounded border border-[#d6dce6] bg-white text-xs font-medium text-[#525c6a] hover:text-[#161a20] whitespace-nowrap">← Showcase Hub</a>
+      <span class="h-4 w-px bg-[#dde2ea]"></span>
+      <div class="flex items-baseline gap-2 min-w-0">
+        <span class="font-bold text-sm tracking-tight text-[#161a20] whitespace-nowrap">FlexForge V2</span>
+        <span class="text-[#9aa4b2] text-xs">/</span>
+        <span id="hdrBrandSub" class="text-xs font-medium text-[#525c6a] truncate">4-Layer Soft-Tissue &amp; 3D Contact Lab</span>
       </div>
     </div>
-    <div class="flex items-center gap-2 shrink-0">
-      <a href="./studio.html" id="navStudio" class="btn px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 font-bold text-xs whitespace-nowrap">Online STL/3MF CAD Studio</a>
-      <div class="flex items-center bg-slate-900 rounded-lg p-0.5 border border-slate-700/70 text-[11px] font-semibold">
-        <button id="btnEN" class="btn px-2 py-1 rounded-md bg-sky-500/30 text-sky-200">EN</button>
-        <button id="btnZH" class="btn px-2 py-1 rounded-md text-slate-400">中文</button>
+    <div class="flex items-center gap-2.5 shrink-0">
+      <a href="./studio.html" id="navStudio" class="btn-teal px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap">Online STL/3MF CAD Studio</a>
+      <div class="flex items-center bg-[#f3f5f8] rounded p-0.5 border border-[#dde2ea] text-[11px] font-semibold">
+        <button id="btnEN" class="px-2.5 py-1 rounded bg-white text-[#161a20] shadow-xs cursor-pointer">EN</button>
+        <button id="btnZH" class="px-2.5 py-1 rounded text-[#647080] cursor-pointer">中文</button>
       </div>
     </div>
   </div>
 </header>
 
-<main class="max-w-[1500px] w-full mx-auto px-4 py-4 space-y-4">
-
-  <section class="glass rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-emerald-500/25">
-    <div class="space-y-1.5 max-w-3xl">
-      <div id="heroEyebrow" class="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider">MULTI-RESOLUTION 3D CONTACT &amp; OUTER-SKIN METAMATERIAL VALIDATION SUITE</div>
-      <h1 id="heroTitle" class="text-lg sm:text-2xl font-black text-white leading-snug">
-        True 3D Mesh-to-Mesh Frictional Contact, 5.42 m/s Crash Impact &amp; Porous Strut Self-Contact
+<section class="border-b border-[#dde2ea] bg-white">
+  <div class="max-w-[1520px] mx-auto px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="space-y-1 max-w-3xl">
+      <div id="heroEyebrow" class="text-[10.5px] font-mono font-semibold text-[#0f766e] uppercase tracking-widest">FLEXFORGE V2 PHYSICS CORE · 4-LAYER ANATOMICAL VALIDATION</div>
+      <h1 id="heroTitle" class="text-lg sm:text-xl font-bold tracking-tight text-[#161a20] leading-snug">
+        4-Layer Human Soft-Tissue Contact, Real-Time Human Pressure Distribution &amp; Outer-Skin TPU Suite
       </h1>
-      <p id="heroDesc" class="text-xs text-slate-300 leading-relaxed">
-        Switch live across Category-Optimal Outer-Skin, Standard (~50k elements), High-Density Production (~300k elements), and Ultra-High Resolution (900k+ elements) 3D graded TPU trajectories simulated in FlexForge V2 Physics Core with 0.000 mm interpenetration.
+      <p id="heroDesc" class="text-xs text-[#525c6a] leading-relaxed">
+        Inspect closed-loop 3D zero-penetration contact across Cortical Bone, Skeletal Muscle, Subcutaneous Adipose Fat, and Epidermis Skin against matte single-material TPU lattices — up to 901,748 elements at exact matched mass.
       </p>
     </div>
-    <div class="grid grid-cols-3 gap-2.5 shrink-0 font-mono text-center">
-      <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2">
-        <div class="text-base font-black text-emerald-300">0.000 mm</div>
-        <div id="kpiPen" class="text-[10px] text-slate-400">Contact Penetration</div>
+    <div class="flex items-center divide-x divide-[#dde2ea] border border-[#dde2ea] rounded-md bg-[#f8f9fb] shrink-0 font-mono tabular">
+      <div class="px-4 py-2.5 text-center">
+        <div class="text-sm font-bold text-[#0f766e]">0.000 mm</div>
+        <div id="kpiPen" class="text-[10px] text-[#6b7585] mt-0.5">Penetration</div>
       </div>
-      <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2">
-        <div id="kpiMaxTets" class="text-base font-black text-sky-300">901,748</div>
-        <div id="kpiTetLbl" class="text-[10px] text-slate-400">Peak 3D Tetrahedra</div>
+      <div class="px-4 py-2.5 text-center">
+        <div id="kpiMaxTets" class="text-sm font-bold text-[#161a20]">901,748</div>
+        <div id="kpiTetLbl" class="text-[10px] text-[#6b7585] mt-0.5">Peak Elements</div>
       </div>
-      <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2">
-        <div id="kpiAvgDrop" class="text-base font-black text-amber-300">--</div>
-        <div id="kpiDropLbl" class="text-[10px] text-slate-400">Mean Peak Drop</div>
+      <div class="px-4 py-2.5 text-center">
+        <div id="kpiAvgDrop" class="text-sm font-bold text-[#0f766e]">--</div>
+        <div id="kpiDropLbl" class="text-[10px] text-[#6b7585] mt-0.5">Mean Peak Drop</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <div id="prodGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5"></div>
+<main class="max-w-[1520px] w-full mx-auto px-5 py-4 space-y-4">
+
+  <div id="prodGrid" class="studio-card overflow-hidden grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-[#e4e8ef]"></div>
 
   <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
 
-    <section class="xl:col-span-8 glass rounded-2xl p-3.5 space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="stCode" class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[11px] font-bold text-sky-300 shrink-0">01</span>
+    <section class="xl:col-span-8 studio-card overflow-hidden">
+      <div class="px-4 py-3 border-b border-[#e5e9f0] bg-white flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="stCode" class="px-2 py-0.5 rounded bg-[#f3f5f8] border border-[#dce1ea] font-mono text-[11px] font-bold text-[#161a20] shrink-0">01</span>
           <div class="min-w-0">
-            <h2 id="stTitle" class="text-xs sm:text-sm font-bold text-white leading-tight truncate"></h2>
-            <div id="stSub" class="text-[11px] font-mono text-slate-400 truncate"></div>
+            <h2 id="stTitle" class="text-sm font-bold text-[#161a20] leading-tight truncate"></h2>
+            <div id="stSub" class="text-[11px] font-mono text-[#647080] truncate mt-0.5"></div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <div id="resBar" class="flex items-center bg-slate-950 rounded-lg p-0.5 border border-slate-700 font-mono text-[10.5px]"></div>
-          <button id="btnViewBot" class="btn px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-200 font-semibold">Human Contact View</button>
-          <button id="btnXray" class="btn px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-semibold">Skin Translucent: ON</button>
-          <button id="btnCut" class="btn px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 font-semibold">Mid-Section Cut: ON</button>
-          <button id="btnExportStl" class="btn px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 font-bold">Export V2 .STL</button>
+          <div id="resBar" class="flex items-center bg-[#f3f5f8] rounded p-0.5 border border-[#dde2ea] font-mono text-[10.5px]"></div>
+          <button id="btnViewBot" class="btn-teal px-2.5 py-1 rounded font-semibold">Human Contact View</button>
+          <button id="btnXray" class="btn px-2 py-1 rounded bg-white border border-[#d6dce6] text-[#3a4350] font-medium">Skin Opacity: Soft</button>
+          <button id="btnCut" class="btn px-2 py-1 rounded bg-white border border-[#d6dce6] text-[#3a4350] font-medium">Cutaway: ON</button>
+          <button id="btnExportStl" class="btn-dark px-2.5 py-1 rounded font-semibold">Export .STL</button>
         </div>
       </div>
 
-      <div class="rounded-xl bg-slate-900/90 border border-sky-500/25 px-3 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2">
+      <div class="px-4 py-2 border-b border-[#e5e9f0] bg-[#f8f9fb] text-xs flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <span id="lblGoalTag" class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-[10px] font-bold shrink-0">DESIGN GOAL</span>
-          <span id="stGoal" class="text-slate-200 text-[11.5px] truncate"></span>
+          <span id="lblGoalTag" class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0f766e] shrink-0">OBJECTIVE</span>
+          <span class="text-[#c5cdd9]">|</span>
+          <span id="stGoal" class="text-[#36404e] text-[11.5px] truncate"></span>
         </div>
-        <span id="stSkinBadge" class="hidden px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] font-bold shrink-0"></span>
+        <span id="stSkinBadge" class="hidden font-mono text-[10.5px] font-semibold text-[#0f766e] shrink-0"></span>
       </div>
 
-      <div class="relative w-full h-[470px] rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+      <div id="tissueLegend" class="hidden px-4 py-1.5 border-b border-[#e5e9f0] bg-white flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[#45505e]">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-[2px] border border-[#b8c0cc]" style="background:#f5f3ef"></i>Cortical Bone</span>
+          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-[2px] border border-[#b8c0cc]" style="background:#c49a98"></i>Skeletal Muscle</span>
+          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-[2px] border border-[#b8c0cc]" style="background:#e8deca"></i>Adipose Fat</span>
+          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-[2px] border border-[#b8c0cc]" style="background:#dcd0c6"></i>Epidermis Skin</span>
+          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-[2px] border border-[#8e98a8]" style="background:#323740"></i>3D Porous TPU</span>
+        </div>
+        <span id="lblDragHint" class="text-[10px] text-[#838e9e]">Drag to orbit · Scroll to zoom</span>
+      </div>
+
+      <div class="relative w-full h-[500px] overflow-hidden bg-[#ebeff4] border-b border-[#e5e9f0]">
         <canvas id="gl" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
-        <div id="loadOverlay" class="hidden absolute inset-0 bg-slate-950/85 flex items-center justify-center font-mono text-xs text-sky-300">
-          Streaming &amp; decompressing 3D contact simulation trajectory...
+        <div id="loadOverlay" class="hidden absolute inset-0 bg-[#f3f5f8]/90 flex items-center justify-center font-mono text-xs text-[#0f766e] font-semibold">
+          Streaming &amp; decompressing 3D contact trajectory...
         </div>
-        <div class="pointer-events-none absolute top-2.5 left-2.5 rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5 font-mono text-[10.5px]">
-          <div class="text-rose-300 font-bold" id="lblLeft">LEFT · UNIFORM 3D LATTICE</div>
-          <div class="text-slate-400" id="hudLeft">--</div>
+        <div class="pointer-events-none absolute top-3 left-3 rounded bg-white/90 backdrop-blur-xs border border-[#d6dce6] px-2.5 py-1.5 font-mono text-[10.5px]">
+          <div class="text-[#8a3c36] font-bold tracking-tight" id="lblLeft">LEFT · UNIFORM BASELINE</div>
+          <div class="text-[#525c6a] tabular" id="hudLeft">--</div>
         </div>
-        <div class="pointer-events-none absolute top-2.5 right-2.5 rounded-lg bg-slate-950/80 border border-emerald-500/35 px-2.5 py-1.5 font-mono text-[10.5px] text-right">
-          <div class="text-emerald-300 font-bold" id="lblRight">RIGHT · FLEXFORGE V2 OPTIMIZED</div>
-          <div class="text-slate-300" id="hudRight">--</div>
+        <div class="pointer-events-none absolute top-3 right-3 rounded bg-white/90 backdrop-blur-xs border border-[#a7dbd3] px-2.5 py-1.5 font-mono text-[10.5px] text-right">
+          <div class="text-[#0f766e] font-bold tracking-tight" id="lblRight">RIGHT · FLEXFORGE V2</div>
+          <div class="text-[#161a20] tabular" id="hudRight">--</div>
         </div>
-        <div id="tissueLegend" class="hidden pointer-events-none absolute bottom-11 left-2.5 right-2.5 rounded-lg bg-slate-950/85 border border-slate-700/80 px-3 py-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[10px] text-slate-200">
-          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-sm border border-slate-500" style="background:#f5f3ef"></i>Cortical Bone</span>
-          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-sm border border-slate-500" style="background:#c49a98"></i>Skeletal Muscle</span>
-          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-sm border border-slate-500" style="background:#e8deca"></i>Adipose Fat</span>
-          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-sm border border-slate-500" style="background:#dcd0c6"></i>Epidermis Skin</span>
-          <span class="flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-sm border border-slate-500" style="background:#384454"></i>3D Porous TPU</span>
-        </div>
-        <div class="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 rounded-lg bg-slate-950/85 border border-slate-800 px-3 py-1.5 flex items-center justify-between gap-3 font-mono text-[10px]">
-          <span class="text-sky-300" id="legLo">Human Contact Pressure: 0 kPa</span>
-          <div class="flex-1 h-2 rounded-full" style="background: linear-gradient(90deg, #5c96ce, #44ae9a, #e4ac4a, #d04842);"></div>
-          <span class="text-rose-300" id="legHi">Peak Human Load (Dark Gray = 3D TPU)</span>
+        <div class="pointer-events-none absolute bottom-3 left-3 right-3 rounded bg-white/92 backdrop-blur-xs border border-[#d6dce6] px-3 py-1.5 flex items-center justify-between gap-3 font-mono text-[10px]">
+          <span class="text-[#3b6f9c] font-semibold whitespace-nowrap" id="legLo">Human Pressure: 0 kPa</span>
+          <div class="flex-1 h-2 rounded-full border border-[#d6dce6]" style="background: linear-gradient(90deg, #dde3ec 0%, #5c96ce 22%, #44ae9a 48%, #e4ac4a 76%, #cc4e48 100%);"></div>
+          <span class="text-[#b42318] font-semibold whitespace-nowrap" id="legHi">Peak Human Load · Charcoal = 3D TPU</span>
         </div>
       </div>
 
-      <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5 space-y-1.5">
-        <div class="flex items-center justify-between font-mono text-[10.5px] px-1">
-          <span id="pmapTitle" class="font-bold text-slate-200">Live Human-Side Contact Pressure Footprint (Shared Clinical Scale)</span>
-          <span id="pmapReadout" class="text-emerald-300">--</span>
+      <div class="px-4 py-3 bg-[#f7f9fb] border-b border-[#e5e9f0] space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+          <span id="pmapTitle" class="font-bold text-[#161a20]">Live Human-Side Contact Pressure Footprint (Shared Clinical Scale)</span>
+          <span id="pmapReadout" class="text-[#0f766e] font-semibold tabular">--</span>
         </div>
-        <canvas id="pmapCanvas" class="w-full h-[112px] block rounded-lg bg-slate-950/90 border border-slate-800/90"></canvas>
+        <canvas id="pmapCanvas" class="w-full h-[142px] block rounded border border-[#dce2eb] bg-[#f4f6f9]"></canvas>
       </div>
 
-      <div class="rounded-xl bg-slate-900/85 border border-slate-800 px-3 py-2 flex items-center gap-3 text-xs font-mono">
-        <button id="btnPlay" class="btn px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold">Pause</button>
+      <div class="px-4 py-2.5 bg-white flex items-center gap-3 text-xs font-mono">
+        <button id="btnPlay" class="btn-dark px-3 py-1 rounded text-[11px] font-semibold">Pause</button>
         <input id="frameSlider" type="range" min="0" max="10" step="0.05" value="0" class="flex-1" />
-        <span id="frameLabel" class="text-[11px] text-slate-300 w-28 text-right">Frame 0 / 0</span>
+        <span id="frameLabel" class="text-[11px] text-[#525c6a] w-28 text-right tabular">Frame 0 / 0</span>
       </div>
     </section>
 
-    <aside class="xl:col-span-4 space-y-3">
-      <div class="glass rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-          <span id="hdrLive" class="text-xs font-bold uppercase tracking-wider text-emerald-300">3D Micro-Lattice Contact Telemetry</span>
-          <span id="badgeDrop" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/35 font-mono text-[10px] font-bold text-emerald-300">--</span>
+    <aside class="xl:col-span-4 space-y-3.5">
+      <div class="studio-card overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[#e5e9f0] bg-[#f8f9fb] flex items-center justify-between">
+          <span id="hdrLive" class="text-[11px] font-bold uppercase tracking-wider text-[#161a20]">3D Contact &amp; Tissue Telemetry</span>
+          <span id="badgeDrop" class="px-2 py-0.5 rounded bg-[#eef8f6] border border-[#a7dbd3] font-mono text-[10.5px] font-bold text-[#0f766e] tabular">--</span>
         </div>
-        <div id="liveTable" class="space-y-1.5 text-xs font-mono"></div>
+        <div id="liveTable" class="divide-y divide-[#edf0f5] text-xs font-mono tabular bg-white"></div>
       </div>
 
-      <div class="glass rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-          <span id="hdrTiers" class="text-xs font-bold uppercase tracking-wider text-sky-300">Multi-Resolution Mesh Comparison</span>
-          <span id="tierActiveBadge" class="text-[10.5px] font-mono text-emerald-300">--</span>
+      <div class="studio-card overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[#e5e9f0] bg-[#f8f9fb] flex items-center justify-between">
+          <span id="hdrBench" class="text-[11px] font-bold uppercase tracking-wider text-[#161a20]">Closed-Loop vs Open-Loop Benchmark</span>
+          <span id="benchTag" class="text-[10.5px] font-mono text-[#6b7585]">Matched Mass</span>
         </div>
-        <div id="tierTable" class="space-y-1.5 text-[11px] font-mono"></div>
+        <div id="benchBars" class="p-4 space-y-3 text-[11px] font-mono tabular bg-white"></div>
       </div>
 
-      <div class="glass rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-          <span id="hdrBench" class="text-xs font-bold uppercase tracking-wider text-amber-300">Closed-Loop vs Open-Loop Benchmark</span>
-          <span id="benchTag" class="text-[10.5px] font-mono text-slate-400">Same TPU Mass</span>
+      <div class="studio-card overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[#e5e9f0] bg-[#f8f9fb] flex items-center justify-between">
+          <span id="hdrTiers" class="text-[11px] font-bold uppercase tracking-wider text-[#161a20]">Simulation Tiers &amp; Skin Models</span>
+          <span id="tierActiveBadge" class="text-[10.5px] font-mono text-[#0f766e] font-semibold tabular">--</span>
         </div>
-        <div id="benchBars" class="space-y-2 text-[11px] font-mono"></div>
+        <div id="tierTable" class="p-2.5 space-y-1.5 text-[11px] font-mono tabular bg-white"></div>
       </div>
 
-      <div id="skinAblCard" class="hidden glass rounded-2xl p-4 space-y-2.5 border-emerald-500/30">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-          <span id="hdrSkinAbl" class="text-xs font-bold uppercase tracking-wider text-emerald-300">Outer-Skin 4-Way Ablation (04 Saddle)</span>
-          <a href="./studio.html" id="lnkSkinStudio" class="text-[10.5px] font-mono text-sky-300 hover:underline">3-Mode STL Export →</a>
+      <div id="skinAblCard" class="hidden studio-card overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[#e5e9f0] bg-[#f8f9fb] flex items-center justify-between">
+          <span id="hdrSkinAbl" class="text-[11px] font-bold uppercase tracking-wider text-[#161a20]">Outer-Skin 4-Way Ablation (04 Saddle)</span>
+          <a href="./studio.html" id="lnkSkinStudio" class="text-[10.5px] font-mono font-semibold text-[#0f766e] hover:underline">STL Studio →</a>
         </div>
-        <div id="skinAblRows" class="space-y-1.5 text-[10.5px] font-mono"></div>
+        <div id="skinAblRows" class="divide-y divide-[#edf0f5] text-[10.5px] font-mono tabular bg-white"></div>
       </div>
     </aside>
 
@@ -297,6 +343,7 @@ uniform int uMode;
 uniform float uAlpha;
 uniform int uCut;
 uniform float uCutZ;
+uniform vec3 uEye;
 out vec4 fragColor;
 
 vec3 humanPressureCmap(float t) {
@@ -304,7 +351,7 @@ vec3 humanPressureCmap(float t) {
   vec3 c0 = vec3(0.36, 0.59, 0.81); // calm steel-sky
   vec3 c1 = vec3(0.27, 0.68, 0.60); // diffused relief sage-teal
   vec3 c2 = vec3(0.89, 0.67, 0.29); // elevated warm ochre
-  vec3 c3 = vec3(0.82, 0.28, 0.26); // peak human pressure coral-crimson
+  vec3 c3 = vec3(0.80, 0.30, 0.28); // peak human pressure coral-terracotta
   if (t < 0.33) return mix(c0, c1, t / 0.33);
   if (t < 0.68) return mix(c1, c2, (t - 0.33) / 0.35);
   return mix(c2, c3, (t - 0.68) / 0.32);
@@ -312,42 +359,53 @@ vec3 humanPressureCmap(float t) {
 
 void main() {
   if (uMode == 4) {
+    // Frosted 4-layer anatomical cross-section cap (even studio lightbox illumination)
     fragColor = vec4(vNrm, uAlpha);
     return;
   }
   if (uCut == 1 && vPos.z > uCutZ) discard;
   vec3 N = normalize(vNrm);
   if (!gl_FrontFacing) N = -N;
-  vec3 L1 = normalize(vec3(0.45, 0.82, 0.52));
-  vec3 L2 = normalize(vec3(-0.55, 0.35, -0.45));
-  float diff = 0.34 + 0.54 * max(dot(N, L1), 0.0) + 0.20 * max(dot(N, L2), 0.0);
+  vec3 V = normalize(uEye - vPos);
+  vec3 L1 = normalize(vec3(0.50, 0.80, 0.58));  // warm key studio softbox
+  vec3 L2 = normalize(vec3(-0.62, 0.45, 0.35)); // cool fill softbox
+  vec3 L3 = normalize(vec3(0.10, 0.65, -0.75)); // subtle top-back rim
+  float diff = 0.36 + 0.46 * max(dot(N, L1), 0.0) + 0.22 * max(dot(N, L2), 0.0) + 0.14 * max(dot(N, L3), 0.0);
+  vec3 H1 = normalize(L1 + V);
+  float spec = pow(max(dot(N, H1), 0.0), 22.0);
   vec3 base;
+  float specW = 0.10;
   float outAlpha = uAlpha;
   if (uMode == 0) {
-    // Calm matte SLS charcoal-graphite TPU hardware ONLY (no misleading rainbow on TPU!)
-    vec3 tpuBase = vec3(0.20, 0.23, 0.28);
-    vec3 tpuComp = vec3(0.31, 0.35, 0.42);
-    base = mix(tpuBase, tpuComp, clamp(vVal * 0.85, 0.0, 1.0));
+    // Authentic matte SLS dark charcoal TPU hardware (crisp rim sheen on porous walls, zero fake rainbow!)
+    vec3 tpuBase = vec3(0.19, 0.21, 0.25);
+    vec3 tpuComp = vec3(0.29, 0.32, 0.37);
+    base = mix(tpuBase, tpuComp, clamp(vVal * 0.75, 0.0, 1.0));
+    specW = 0.20;
   } else if (uMode == 2) {
-    // Matte porcelain internal CT skeleton
-    base = vec3(0.95, 0.94, 0.92);
+    // Sculptural matte porcelain internal CT skeleton
+    base = vec3(0.96, 0.95, 0.93);
+    specW = 0.14;
   } else if (uMode == 3) {
-    // Human outer skin: frosted translucent alabaster where unloaded, ramping cleanly to high-opacity
-    // clinical pressure heatmap STRICTLY where the human body experiences real contact pressure!
-    vec3 skin = vec3(0.86, 0.82, 0.78);
+    // Human outer skin: frosted alabaster where unloaded, ramping cleanly to 94% opaque clinical
+    // human contact pressure heatmap strictly where human tissue experiences real load!
+    vec3 skin = vec3(0.87, 0.83, 0.79);
     float pt = pow(clamp(vVal, 0.0, 1.0), 0.72);
     float wP = smoothstep(0.03, 0.22, pt);
     base = mix(skin, humanPressureCmap(pt), wP);
     outAlpha = mix(uAlpha, 0.94, wP);
+    specW = 0.08;
   } else {
-    // Non-human indenter (02 Gripper / 03 Steel Platen): alabaster/steel -> clinical contact pressure heatmap
-    vec3 indBase = vec3(0.87, 0.85, 0.82);
+    // Industrial indenter (02 Gripper / 03 Steel Platen): studio ceramic/steel -> clinical pressure map
+    vec3 indBase = vec3(0.89, 0.88, 0.86);
     float pt = pow(clamp(vVal, 0.0, 1.0), 0.72);
     float wP = smoothstep(0.03, 0.22, pt);
     base = mix(indBase, humanPressureCmap(pt), wP);
     outAlpha = mix(uAlpha, 0.96, wP);
+    specW = 0.14;
   }
-  fragColor = vec4(base * diff, outAlpha);
+  vec3 lit = min(vec3(1.0), base * diff + vec3(spec * specW));
+  fragColor = vec4(lit, outAlpha);
 }`;
 
 function compileProg(vsSrc, fsSrc) {
@@ -372,6 +430,7 @@ const uMode = gl.getUniformLocation(prog, 'uMode');
 const uAlpha = gl.getUniformLocation(prog, 'uAlpha');
 const uCut = gl.getUniformLocation(prog, 'uCut');
 const uCutZ = gl.getUniformLocation(prog, 'uCutZ');
+const uEye = gl.getUniformLocation(prog, 'uEye');
 
 function makeGpuMesh() {
   const vao = gl.createVertexArray();
@@ -407,7 +466,7 @@ let sceneRadius = 0.14;
 let sideShiftX = 0.12;
 let lastUploadedFrameKey = '';
 
-let camYaw = 0.34, camPitch = 0.30, camDist = 0.42;
+let camYaw = 0.24, camPitch = 0.26, camDist = 0.45;
 let dragging = false, lx = 0, ly = 0;
 canvas.addEventListener('pointerdown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointerup', () => { dragging = false; });
@@ -571,7 +630,7 @@ function renderResBar(key) {
     if ((t === 'biomech_tissue' || t === 'skinned') && !avail) continue;
     const on = activeTier === t && avail;
     const b = document.createElement('button');
-    b.className = `btn px-2 py-0.5 rounded border ${on ? 'tier-on font-bold' : (avail ? 'border-transparent text-slate-300 hover:text-white' : 'border-transparent text-slate-600 cursor-not-allowed')}`;
+    b.className = `tier-pill px-2 py-0.5 rounded border ${on ? 'tier-on font-bold' : (avail ? 'border-transparent text-[#525c6a] hover:text-[#161a20] hover:bg-white' : 'border-transparent text-[#b8c0cc] cursor-not-allowed')}`;
     b.textContent = lbl;
     if (avail) b.onclick = () => { activeTier = t; selectProduct(key); };
     bar.appendChild(b);
@@ -595,14 +654,14 @@ function renderTierTable(key) {
     const extra = (t === 'biomech_tissue' || t === 'skinned') && rec.skin_type_code ? ` · ${rec.skin_type_code}` : '';
     const tExtra = rec.v2_micro.tissue_tets ? ` + ${Math.round(rec.v2_micro.tissue_tets/1000)}k tissue` : '';
     rows.push(`
-      <div onclick="activeTier='${t}';selectProduct('${key}')" class="btn rounded-lg px-2.5 py-1.5 border flex items-center justify-between ${on ? 'tier-on' : 'bg-slate-900/80 border-slate-800 text-slate-300'}">
+      <div onclick="activeTier='${t}';selectProduct('${key}')" class="btn rounded px-2.5 py-2 border flex items-center justify-between ${on ? 'tier-row-on text-[#161a20]' : 'bg-white border-[#e5e9f0] text-[#3a4350]'}">
         <div>
-          <div class="font-bold text-[11px]">${names[t]}${extra}</div>
-          <div class="text-[10px] opacity-80">Cell ${rec.gyroid_period_mm || '--'} mm · ${rec.v2_micro.surf_tris.toLocaleString()} tris</div>
+          <div class="font-bold text-[11px] text-[#161a20]">${names[t]}${extra}</div>
+          <div class="text-[10px] text-[#6b7585]">Cell ${rec.gyroid_period_mm || '--'} mm · ${rec.v2_micro.surf_tris.toLocaleString()} tris</div>
         </div>
         <div class="text-right">
-          <div class="font-bold text-[11px]">${rec.v2_micro.tets.toLocaleString()}${tExtra}</div>
-          <div class="text-[10px] text-emerald-300">-${rec.micro_peak_pressure_drop_pct.toFixed(1)}% · self ${rec.v2_micro.max_self_c.toLocaleString()}</div>
+          <div class="font-bold text-[11px] text-[#161a20]">${rec.v2_micro.tets.toLocaleString()}${tExtra}</div>
+          <div class="text-[10px] font-semibold text-[#0f766e]">-${rec.micro_peak_pressure_drop_pct.toFixed(1)}% · self ${rec.v2_micro.max_self_c.toLocaleString()}</div>
         </div>
       </div>`);
   }
@@ -660,16 +719,36 @@ async function selectProduct(key) {
   };
 
   const halfExt = 32000.0 * Math.max(data.u.meta[3], data.g.meta[3]);
-  sideShiftX = halfExt * 1.16;
+  sideShiftX = halfExt * 1.14;
   sceneRadius = halfExt * 1.72;
-  camDist = sceneRadius * 2.08;
+  camDist = sceneRadius * 2.28;
 
   const sl = document.getElementById('frameSlider');
   sl.max = String(Math.max(1, data.nFrames - 1));
-  animT = 0.0;
+  // Open immediately at peak load so full 4-layer compression & human pressure footprint contrast read on frame 1!
+  animT = Math.max(0, data.nFrames - 1);
   renderBenchBars(s);
-  updateTelemetryAtFrame(s, 0);
+  updateTelemetryAtFrame(s, Math.round(animT));
 }
+
+const TAB_NAMES = {
+  en: {
+    insole: 'Orthopedic Gait Insole',
+    gripper: 'Compliant Tactile Pad',
+    isolator: '225 kg Anti-Tilt Mount',
+    saddle: 'Cycling Racing Saddle',
+    pillow: 'Cervical Neck Pillow',
+    helmet: 'EN 1078 Helmet Liner',
+  },
+  zh: {
+    insole: '足底减压步态鞋垫',
+    gripper: '柔顺触觉防滑夹爪',
+    isolator: '225 kg 抗倾覆隔振垫',
+    saddle: '公路车竞赛减压坐垫',
+    pillow: '人体工学颈椎枕',
+    helmet: 'EN 1078 抗冲击头盔',
+  },
+};
 
 function renderCards() {
   const grid = document.getElementById('prodGrid');
@@ -680,16 +759,16 @@ function renderCards() {
     const has1M = Boolean(BY_TIER.extreme && BY_TIER.extreme[k]);
     const on = k === activeKey;
     const b = document.createElement('button');
-    b.className = `btn glass rounded-xl p-2.5 text-left flex flex-col justify-between gap-1.5 ${on ? 'card-on' : 'hover:border-slate-600'}`;
+    b.className = `prod-tab px-3.5 py-2.5 text-left flex flex-col justify-between gap-1 ${on ? 'prod-tab-on' : ''}`;
+    const tabLbl = (TAB_NAMES[lang] && TAB_NAMES[lang][k]) || (lang === 'zh' ? s.title_zh : s.title_en);
     b.innerHTML = `
-      <div class="flex items-center justify-between gap-1">
-        <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] font-bold text-sky-300">${s.mod} · #${s.code}</span>
-        ${has1M ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 font-mono text-[9.5px] font-bold text-emerald-300">1M+ TETS</span>' : `<span class="font-mono text-[10px] text-slate-400">${Math.round(s.v2_micro.tets/1000)}k tets</span>`}
+      <div class="flex items-center justify-between gap-1 font-mono text-[10px]">
+        <span class="font-bold ${on ? 'text-[#0f766e]' : 'text-[#6b7585]'}">${s.code} · ${s.mod}</span>
+        ${has1M ? '<span class="px-1.5 py-0.2 rounded bg-[#eef8f6] border border-[#a7dbd3] text-[#0f766e] text-[9.5px] font-bold">1M+</span>' : `<span class="text-[#838e9e]">${Math.round(s.v2_micro.tets/1000)}k el</span>`}
       </div>
       <div>
-        <div class="text-xs font-bold text-white leading-snug line-clamp-1">${lang === 'zh' ? s.title_zh : s.title_en}</div>
-        <div class="text-[10.5px] text-slate-400 line-clamp-1 mt-0.5">${lang === 'zh' ? s.goal_zh : s.goal_en}</div>
-        <div class="text-[10px] font-mono text-emerald-300 mt-1">-${s.micro_peak_pressure_drop_pct.toFixed(1)}% Peak · self ${s.v2_micro.max_self_c.toLocaleString()}</div>
+        <div class="text-xs font-bold text-[#161a20] leading-snug truncate">${tabLbl}</div>
+        <div class="text-[10.5px] font-mono font-semibold text-[#0f766e] mt-0.5 tabular">-${s.micro_peak_pressure_drop_pct.toFixed(1)}% Peak</div>
       </div>`;
     b.onclick = () => selectProduct(k);
     grid.appendChild(b);
@@ -704,21 +783,21 @@ function renderBenchBars(s) {
   const vVal = bm.flexforge_kPa || s.v2_micro.p_peak_kPa;
   const uRef = Math.max(uVal, 1.0);
   const rows = [
-    [lang === 'zh' ? '均质基线 (Uniform)' : 'Uniform Baseline', uVal, '#64748b'],
-    [lang === 'zh' ? '传统开环场驱动 (nTop)' : 'Open-Loop Field Ramp (nTop)', nVal, '#f59e0b'],
-    [lang === 'zh' ? 'FlexForge V2 (闭环优化)' : 'FlexForge V2 (Closed-Loop)', vVal, '#10b981'],
+    [lang === 'zh' ? '均质基线 (Uniform)' : 'Uniform Baseline', uVal, '#838e9e'],
+    [lang === 'zh' ? '传统开环场驱动 (nTop)' : 'Open-Loop Field Ramp (nTop)', nVal, '#c97a16'],
+    [lang === 'zh' ? 'FlexForge V2 (闭环优化)' : 'FlexForge V2 (Closed-Loop)', vVal, '#0f766e'],
   ];
   box.innerHTML = rows.map(([lbl, val, col]) => {
     const pct = Math.max(5, Math.min(100, (val / uRef) * 100));
     const delta = ((val / uRef - 1) * 100).toFixed(1);
     const dTxt = val === uVal ? '100%' : `${delta >= 0 ? '+' : ''}${delta}%`;
     return `
-      <div class="space-y-0.5">
-        <div class="flex justify-between text-[10.5px]">
-          <span class="text-slate-300">${lbl}</span>
-          <span class="text-white font-bold">${val} kPa <span style="color:${col}">(${dTxt})</span></span>
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px]">
+          <span class="text-[#45505e]">${lbl}</span>
+          <span class="text-[#161a20] font-bold">${val} kPa <span style="color:${col}">(${dTxt})</span></span>
         </div>
-        <div class="w-full h-2 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
+        <div class="w-full h-1.5 rounded-full bg-[#edf0f5] overflow-hidden">
           <div class="h-full rounded-full" style="width:${pct}%;background:${col}"></div>
         </div>
       </div>`;
@@ -755,12 +834,12 @@ function updateTelemetryAtFrame(s, idx) {
   }
 
   document.getElementById('liveTable').innerHTML = rows.map(([k, u, g]) => `
-    <div class="rounded-lg bg-slate-900/85 border border-slate-800 px-2.5 py-1.5 flex items-center justify-between gap-2">
-      <span class="text-slate-400 text-[11px]">${k}</span>
+    <div class="px-4 py-2 flex items-center justify-between gap-2 hover:bg-[#f8f9fb]">
+      <span class="text-[#525c6a] text-[11px]">${k}</span>
       <div class="flex items-center gap-2 text-[11px]">
-        <span class="text-rose-300/90">${u}</span>
-        <span class="text-slate-600">→</span>
-        <span class="text-emerald-300 font-bold">${g}</span>
+        <span class="text-[#8a3c36]">${u}</span>
+        <span class="text-[#b8c0cc]">→</span>
+        <span class="text-[#0f766e] font-bold">${g}</span>
       </div>
     </div>`).join('');
 }
@@ -796,17 +875,23 @@ function drawLiveHumanPressureFootprints(s, pRefKpa) {
   if (pc.width !== cw || pc.height !== ch) { pc.width = cw; pc.height = ch; }
   const ctx = pc.getContext('2d');
   ctx.clearRect(0, 0, cw, ch);
-  ctx.fillStyle = '#070d1b';
+  // KeyShot Light-Studio Tekscan architectural grid card (matching 1080p studio video)
+  ctx.fillStyle = '#f4f6f9';
   ctx.fillRect(0, 0, cw, ch);
+  ctx.strokeStyle = '#e8ecf2';
+  ctx.lineWidth = 1;
+  const gStep = Math.round(20 * dpr);
+  for (let gx = gStep; gx < cw; gx += gStep) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ch); ctx.stroke(); }
+  for (let gy = gStep; gy < ch; gy += gStep) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(cw, gy); ctx.stroke(); }
 
   const halfW = Math.floor(cw / 2);
-  ctx.strokeStyle = 'rgba(148,163,184,0.18)';
-  ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(halfW, 8); ctx.lineTo(halfW, ch - 8); ctx.stroke();
+  ctx.strokeStyle = '#d4dce6';
+  ctx.lineWidth = Math.max(1, dpr * 0.8);
+  ctx.beginPath(); ctx.moveTo(halfW, 8 * dpr); ctx.lineTo(halfW, ch - 8 * dpr); ctx.stroke();
 
   const sides = [
-    { wb: workBuffers.u, raw: activeData.u, x0: 0, w: halfW, title: lang === 'zh' ? '左侧 · 均质基线人体受力' : 'LEFT · UNIFORM HUMAN LOAD', col: '#fda4af' },
-    { wb: workBuffers.g, raw: activeData.g, x0: halfW, w: cw - halfW, title: lang === 'zh' ? '右侧 · FlexForge V2 人体受力' : 'RIGHT · FLEXFORGE V2 HUMAN LOAD', col: '#6ee7b7' },
+    { wb: workBuffers.u, raw: activeData.u, x0: 0, w: halfW, title: lang === 'zh' ? '左侧 · 均质基线人体受力' : 'LEFT · UNIFORM HUMAN LOAD', col: '#8a3c36' },
+    { wb: workBuffers.g, raw: activeData.g, x0: halfW, w: cw - halfW, title: lang === 'zh' ? '右侧 · FlexForge V2 人体受力' : 'RIGHT · FLEXFORGE V2 HUMAN LOAD', col: '#0f766e' },
   ];
   const peaks = [];
   for (const st of sides) {
@@ -820,24 +905,28 @@ function drawLiveHumanPressureFootprints(s, pRefKpa) {
       if (z < zLo) zLo = z; if (z > zHi) zHi = z;
     }
     const dx = Math.max(xHi - xLo, 1e-4), dz = Math.max(zHi - zLo, 1e-4);
-    const padX = 18 * dpr, topPad = 24 * dpr, botPad = 10 * dpr;
+    const padX = 22 * dpr, topPad = 26 * dpr, botPad = 12 * dpr;
     const avW = Math.max(20, st.w - 2 * padX), avH = Math.max(20, ch - topPad - botPad);
     const sc = Math.min(avW / dx, avH / dz);
     const ox = st.x0 + (st.w - dx * sc) * 0.5;
     const oy = topPad + (avH - dz * sc) * 0.5;
 
-    // Subtle pad footprint silhouette
-    ctx.fillStyle = 'rgba(100,116,139,0.22)';
-    const stepP = Math.max(1, Math.floor((pPos.length / 3) / 1400)) * 3;
+    // Clean continuous solid light-slate unloaded pad footprint silhouette
+    ctx.fillStyle = '#dde3ec';
+    const dotR = Math.max(3.6 * dpr, Math.min(dx * sc, dz * sc) * 0.055);
+    const stepP = Math.max(1, Math.floor((pPos.length / 3) / 1600)) * 3;
+    ctx.beginPath();
     for (let i = 0; i < pPos.length; i += stepP) {
       const px = ox + (pPos[i] - xLo) * sc;
       const py = oy + (pPos[i + 2] - zLo) * sc;
-      ctx.fillRect(px - 1.4 * dpr, py - 1.4 * dpr, 2.8 * dpr, 2.8 * dpr);
+      ctx.moveTo(px + dotR, py);
+      ctx.arc(px, py, dotR, 0, Math.PI * 2);
     }
+    ctx.fill();
 
-    // Soft radial splats of active human-side contact pressure (strictly inside pad footprint)
+    // Soft radial clinical Tekscan pressure splats strictly inside pad footprint
     let maxVal = 0;
-    const rad = Math.max(5.5 * dpr, Math.min(dx * sc, dz * sc) * 0.14);
+    const rad = Math.max(8.5 * dpr, Math.min(dx * sc, dz * sc) * 0.21);
     for (let i = 0; i < cVal.length; i++) {
       const v = cVal[i];
       if (v <= 0.03) continue;
@@ -846,19 +935,19 @@ function drawLiveHumanPressureFootprints(s, pRefKpa) {
       if (v > maxVal) maxVal = v;
       const px = ox + (x - xLo) * sc;
       const py = oy + (z - zLo) * sc;
-      const tv = Math.pow(Math.min(1.0, v), 0.72);
+      const tv = Math.pow(Math.min(1.0, v), 0.70);
       const [r, g, b] = pmapColorRgb(tv);
       const gr = ctx.createRadialGradient(px, py, 0, px, py, rad);
-      gr.addColorStop(0, `rgba(${r},${g},${b},${(0.28 + 0.52 * tv).toFixed(2)})`);
+      gr.addColorStop(0, `rgba(${r},${g},${b},${(0.40 + 0.52 * tv).toFixed(2)})`);
       gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
       ctx.fillStyle = gr;
       ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
     }
     const pkKpa = maxVal * pRefKpa;
     peaks.push(pkKpa);
-    ctx.font = `700 ${Math.round(10 * dpr)}px ui-monospace, SFMono-Regular, monospace`;
+    ctx.font = `700 ${Math.round(10.5 * dpr)}px ui-monospace, SFMono-Regular, monospace`;
     ctx.fillStyle = st.col;
-    ctx.fillText(`${st.title} · ${pkKpa.toFixed(0)} kPa`, st.x0 + 10 * dpr, 15 * dpr);
+    ctx.fillText(`${st.title} · ${pkKpa.toFixed(0)} kPa`, st.x0 + 12 * dpr, 16 * dpr);
   }
   const rd = document.getElementById('pmapReadout');
   if (rd) {
@@ -887,7 +976,8 @@ function tick(ts) {
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
 
   gl.viewport(0, 0, w, h);
-  gl.clearColor(0.015, 0.03, 0.08, 1.0);
+  // KeyShot architectural light-studio backdrop (#ebeff4, exact match to studio promo videos!)
+  gl.clearColor(0.922, 0.937, 0.957, 1.0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
 
@@ -926,6 +1016,7 @@ function tick(ts) {
 
   gl.useProgram(prog);
   gl.uniformMatrix4fv(uMVP, false, mvp);
+  gl.uniform3f(uEye, ex, ey, ez);
   const cutZU = activeData.u.hasCap ? activeData.u.capZCut : 0.0;
   const cutZG = activeData.g.hasCap ? activeData.g.capZCut : 0.0;
   gl.uniform1i(uCut, cutMid ? 1 : 0);
@@ -1003,7 +1094,7 @@ document.getElementById('btnViewBot').onclick = () => {
   if (bottomContactView) {
     camYaw = 0.08; camPitch = -0.82;
   } else {
-    camYaw = 0.34; camPitch = 0.30;
+    camYaw = 0.24; camPitch = 0.26;
   }
   const b = document.getElementById('btnViewBot');
   b.textContent = bottomContactView
@@ -1012,11 +1103,15 @@ document.getElementById('btnViewBot').onclick = () => {
 };
 document.getElementById('btnXray').onclick = () => {
   xrayBone = !xrayBone;
-  document.getElementById('btnXray').textContent = `Skin Translucent: ${xrayBone ? 'HIGH' : 'ON'}`;
+  document.getElementById('btnXray').textContent = xrayBone
+    ? (lang === 'zh' ? '皮肤透视: 高透' : 'Skin Opacity: High')
+    : (lang === 'zh' ? '皮肤透视: 柔和' : 'Skin Opacity: Soft');
 };
 document.getElementById('btnCut').onclick = () => {
   cutMid = !cutMid;
-  document.getElementById('btnCut').textContent = `Mid-Section Cut: ${cutMid ? 'ON' : 'OFF'}`;
+  document.getElementById('btnCut').textContent = cutMid
+    ? (lang === 'zh' ? '剖切透视: 开' : 'Cutaway: ON')
+    : (lang === 'zh' ? '剖切透视: 关' : 'Cutaway: OFF');
 };
 document.getElementById('btnExportStl').onclick = () => {
   if (!activeData) return;
@@ -1055,32 +1150,32 @@ document.getElementById('btnExportStl').onclick = () => {
 
 const I18N = {
   en: {
-    navBackHub: '← Showcase Hub', navStudio: 'Online STL/3MF CAD Studio',
-    btnExportStl: 'Export V2 .STL', lblGoalTag: 'DESIGN GOAL',
-    heroEyebrow: 'MULTI-RESOLUTION 3D CONTACT & OUTER-SKIN METAMATERIAL VALIDATION SUITE',
-    heroTitle: 'True 3D Mesh-to-Mesh Frictional Contact, 5.42 m/s Crash Impact & Porous Strut Self-Contact',
-    heroDesc: 'Switch live across Category-Optimal Outer-Skin, Standard (~50k elements), High-Density Production (~300k elements), and Ultra-High Resolution (900k+ elements) 3D graded TPU trajectories verified in FlexForge V2 Physics Core at 0.000 mm interpenetration.',
-    kpiPen: 'Contact Penetration', kpiTetLbl: 'Peak 3D Elements', kpiDropLbl: 'Mean Peak Drop',
-    lblLeft: 'LEFT · UNIFORM 3D LATTICE', lblRight: 'RIGHT · FLEXFORGE V2 OPTIMIZED',
-    legLo: 'Human Contact Pressure: 0 kPa', legHi: 'Peak Human Load (Dark Gray = 3D TPU)',
+    navBackHub: '← Showcase Hub', hdrBrandSub: '4-Layer Soft-Tissue & 3D Contact Lab', navStudio: 'Online STL/3MF CAD Studio',
+    btnExportStl: 'Export .STL', lblGoalTag: 'OBJECTIVE', lblDragHint: 'Drag to orbit · Scroll to zoom',
+    heroEyebrow: 'FLEXFORGE V2 PHYSICS CORE · 4-LAYER ANATOMICAL VALIDATION',
+    heroTitle: '4-Layer Human Soft-Tissue Contact, Real-Time Human Pressure Distribution & Outer-Skin TPU Suite',
+    heroDesc: 'Inspect closed-loop 3D zero-penetration contact across Cortical Bone, Skeletal Muscle, Subcutaneous Adipose Fat, and Epidermis Skin against matte single-material TPU lattices at exact matched mass.',
+    kpiPen: 'Penetration', kpiTetLbl: 'Peak Elements', kpiDropLbl: 'Mean Peak Drop',
+    lblLeft: 'LEFT · UNIFORM BASELINE', lblRight: 'RIGHT · FLEXFORGE V2',
+    legLo: 'Human Pressure: 0 kPa', legHi: 'Peak Human Load · Charcoal = 3D TPU',
     pmapTitle: 'Live Human-Side Contact Pressure Footprint (Shared Clinical Scale)',
     btnViewBot: 'Human Contact View',
-    hdrLive: '3D Micro-Lattice Contact Telemetry', hdrTiers: 'Multi-Resolution Mesh Comparison', hdrBench: 'Closed-Loop vs Open-Loop Benchmark',
+    hdrLive: '3D Contact & Tissue Telemetry', hdrTiers: 'Simulation Tiers & Skin Models', hdrBench: 'Closed-Loop vs Open-Loop Benchmark',
     hdrSkinAbl: 'Outer-Skin 4-Way Ablation (04 Saddle)',
   },
   zh: {
-    navBackHub: '← 返回产品总站', navStudio: '在线 STL/3MF 参数化工作台',
-    btnExportStl: '导出 V2 .STL', lblGoalTag: '工程优化目标',
-    heroEyebrow: '多分辨率与分类最优外包覆架构（5万 / 30万 / 90万+ 单元）三维微晶格接触验证套件',
-    heroTitle: '真实三维网格摩擦接触、5.42 m/s 瞬态冲击回弹与分类亲肤/防污外包覆验证',
-    heroDesc: '支持在线实时切换 V2 最优蒙皮架构、L1 标准、L2 高精量产版（~30万单元）与 L3 超高精版（90万+ 单元），全部由 FlexForge V2 物理核心在严格等质量、零穿透条件下求解验证。',
-    kpiPen: '接触穿透深度', kpiTetLbl: '最高三维单元规模', kpiDropLbl: '平均峰值下降',
-    lblLeft: '左侧 · 等质量均质壁厚三维晶格', lblRight: '右侧 · FlexForge V2 协同优化',
-    legLo: '人体皮肤接触压强: 0 kPa', legHi: '人体高压热点（深灰 = 三维 TPU 晶格）',
+    navBackHub: '← 返回产品总站', hdrBrandSub: '四层人体软组织与三维接触实验室', navStudio: '在线 STL/3MF 参数化工作台',
+    btnExportStl: '导出 .STL', lblGoalTag: '优化目标', lblDragHint: '拖拽旋转视角 · 滚轮缩放',
+    heroEyebrow: 'FLEXFORGE V2 物理核心 · 四层人体软组织耦合验证',
+    heroTitle: '四层人体软组织接触、人体侧实时受压分布与外包覆 TPU 晶格验证套件',
+    heroDesc: '在线实时检查皮质骨、骨骼肌、皮下脂肪与皮肤四层组织在严格等质量、零穿透条件下的三维受压分布与人体压力足迹对比。',
+    kpiPen: '接触穿透深度', kpiTetLbl: '最高三维单元', kpiDropLbl: '平均峰值下降',
+    lblLeft: '左侧 · 等质量均质基线', lblRight: '右侧 · FLEXFORGE V2 协同优化',
+    legLo: '人体皮肤接触压强: 0 kPa', legHi: '人体高压热点 · 哑光深灰 = 三维 TPU',
     pmapTitle: '实时人体侧接触压强足迹分布（统一临床色标对比）',
     btnViewBot: '人体受压底面视角',
-    hdrLive: '三维微晶格实时接触遥测', hdrTiers: '多分辨率与最优外包覆实测对比', hdrBench: '闭环接触优化 vs 传统开环方法对比',
-    hdrSkinAbl: '外包覆蒙皮 4 组三维碰撞消融（坐垫）',
+    hdrLive: '三维接触与软组织遥测', hdrTiers: '仿真精度与外包覆版本对比', hdrBench: '闭环接触优化 vs 传统开环方法',
+    hdrSkinAbl: '外包覆蒙皮 4 组四层组织消融（坐垫）',
   }
 };
 
@@ -1093,23 +1188,23 @@ function renderSkinAblationCard() {
   card.classList.remove('hidden');
   const order = ['uniform_bare', 'v2_bare', 'v2_solid_hammock', 'v2_perforated_rim'];
   const colors = {
-    uniform_bare: 'text-slate-300 border-slate-800',
-    v2_bare: 'text-amber-300 border-amber-500/30',
-    v2_solid_hammock: 'text-rose-300 border-rose-500/35',
-    v2_perforated_rim: 'text-emerald-300 border-emerald-500/45',
+    uniform_bare: 'text-[#525c6a] bg-white',
+    v2_bare: 'text-[#9a5514] bg-white',
+    v2_solid_hammock: 'text-[#b42318] bg-[#fef7f6]',
+    v2_perforated_rim: 'text-[#0f766e] bg-[#f4fbf9]',
   };
   document.getElementById('skinAblRows').innerHTML = order.map((tag) => {
     const v = SKIN_ABLATION.variants[tag] && SKIN_ABLATION.variants[tag].summary;
     if (!v) return '';
     return `
-      <div class="rounded-lg bg-slate-900/85 border px-2.5 py-1.5 ${colors[tag]}">
-        <div class="flex justify-between font-bold">
+      <div class="px-4 py-2 ${colors[tag]}">
+        <div class="flex justify-between font-bold text-[11px]">
           <span>${lang === 'zh' ? v.label_zh : v.label_en}</span>
-          <span>${v.mass_g}g</span>
+          <span class="text-[#525c6a]">${v.mass_g} g</span>
         </div>
-        <div class="flex justify-between text-[10px] text-slate-300 mt-0.5">
-          <span>Skin P: <b>${v.p_peak_kPa} kPa</b> · Spike: <b>${v.micro_spike_kPa} kPa</b>${v.deep_tissue_vm_kPa ? ` · DTI: <b>${v.deep_tissue_vm_kPa} kPa</b>` : ''}</span>
-          <span>Area ${v.area_cm2} cm²${v.min_tissue_mm ? ` · Tissue ${v.min_tissue_mm} mm` : ` · Sink ${v.sitbone_sink_mm} mm`}</span>
+        <div class="flex justify-between text-[10px] text-[#525c6a] mt-0.5">
+          <span>Skin P: <b class="text-[#161a20]">${v.p_peak_kPa} kPa</b> · Spike: <b class="text-[#161a20]">${v.micro_spike_kPa} kPa</b>${v.deep_tissue_vm_kPa ? ` · DTI: <b>${v.deep_tissue_vm_kPa} kPa</b>` : ''}</span>
+          <span>Area ${v.area_cm2} cm²</span>
         </div>
       </div>`;
   }).join('');
@@ -1117,8 +1212,8 @@ function renderSkinAblationCard() {
 
 function applyLang(l) {
   lang = l;
-  document.getElementById('btnEN').className = l === 'en' ? 'btn px-2 py-1 rounded-md bg-sky-500/30 text-sky-200' : 'btn px-2 py-1 rounded-md text-slate-400';
-  document.getElementById('btnZH').className = l === 'zh' ? 'btn px-2 py-1 rounded-md bg-sky-500/30 text-sky-200' : 'btn px-2 py-1 rounded-md text-slate-400';
+  document.getElementById('btnEN').className = l === 'en' ? 'px-2.5 py-1 rounded bg-white text-[#161a20] shadow-xs cursor-pointer' : 'px-2.5 py-1 rounded text-[#647080] cursor-pointer';
+  document.getElementById('btnZH').className = l === 'zh' ? 'px-2.5 py-1 rounded bg-white text-[#161a20] shadow-xs cursor-pointer' : 'px-2.5 py-1 rounded text-[#647080] cursor-pointer';
   for (const [k, v] of Object.entries(I18N[l])) {
     const el = document.getElementById(k);
     if (el) el.textContent = v;
