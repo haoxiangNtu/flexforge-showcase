@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
-<title>FlexForge APEX Studio — 6 Interactive 3D Engineering &amp; Design Flagships</title>
+<title>FlexForge APEX Studio — 5 Interactive 3D Engineering &amp; Design Flagships</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
 body{background:#090d18;color:#f1f5f9;padding:28px 20px 64px}
@@ -52,25 +52,24 @@ h1{font-size:28px;font-weight:700;letter-spacing:-.3px;color:#f8fafc}
   <header>
     <div>
       <h1>FlexForge APEX Studio — Interactive 3D &amp; Cycles Showcase</h1>
-      <p class="lead">Six 100%-watertight multi-discipline 3D-printable flagships engineered with continuous Spatially-Graded Sheet-Gyroid metamaterials, zero-AMS color plates, RTX 4090 D Cycles studio renders, and 46-degree smooth-shaded WebGL2 viewers.</p>
+      <p class="lead">Five 100%-watertight multi-discipline 3D-printable flagships engineered with continuous Spatially-Graded Sheet-Gyroid metamaterials, zero-AMS color plates, RTX 4090 D Cycles studio renders, and 46-degree smooth-shaded WebGL2 viewers.</p>
     </div>
   </header>
 
   <section class="stage-box" id="live3d">
     <div class="stage-bar">
       <div class="tabs" id="tabs">
-        <button class="tab active" data-src="./valkyrie_exo.html">1. VALKYRIE-EXO (MHR Couture)</button>
-        <button class="tab" data-src="./chrono_g1.html">2. CHRONO-G1 (Tourbillon)</button>
-        <button class="tab" data-src="./sonic_gyre.html">3. SONIC-GYRE (Acoustic Horn)</button>
-        <button class="tab" data-src="./lumina_gyre.html">4. LUMINA-GYRE (Caustic Lamp)</button>
-        <button class="tab" data-src="./apex_gt1.html">5. APEX-GT1 (Hypercar)</button>
-        <button class="tab" data-src="./seraph_09_v43.html">6. SERAPH-09 (Mecha-Angel)</button>
+        <button class="tab active" data-src="./chrono_g1.html">1. CHRONO-G1 (Tourbillon)</button>
+        <button class="tab" data-src="./sonic_gyre.html">2. SONIC-GYRE (Acoustic Horn)</button>
+        <button class="tab" data-src="./lumina_gyre.html">3. LUMINA-GYRE v2 (Bambu Lamp)</button>
+        <button class="tab" data-src="./apex_gt1.html">4. APEX-GT1 (Hypercar)</button>
+        <button class="tab" data-src="./seraph_09_v43.html">5. SERAPH-09 (Mecha-Angel)</button>
       </div>
       <div class="stage-actions">
-        <a id="fs-link" class="btn sec" style="flex:none;padding:7px 12px" href="./valkyrie_exo.html" target="_blank">Open Fullscreen 3D</a>
+        <a id="fs-link" class="btn sec" style="flex:none;padding:7px 12px" href="./chrono_g1.html" target="_blank">Open Fullscreen 3D</a>
       </div>
     </div>
-    <iframe id="viewer-frame" class="stage-frame" src="./valkyrie_exo.html" title="Live Interactive 3D WebGL2 Viewer" loading="eager"></iframe>
+    <iframe id="viewer-frame" class="stage-frame" src="./chrono_g1.html" title="Live Interactive 3D WebGL2 Viewer" loading="eager"></iframe>
   </section>
 
   <div class="sec-title">
@@ -79,23 +78,6 @@ h1{font-size:28px;font-weight:700;letter-spacing:-.3px;color:#f8fafc}
   </div>
 
   <div class="grid">
-    <div class="card">
-      <div class="thumb" onclick="openSheet('./covers/apex_series/valkyrie_exo_sheet.jpg')">
-        <img src="./covers/apex_series/valkyrie_exo_hero.jpg" alt="VALKYRIE-EXO 253 mm Anatomical Cyber-Couture Sculpture"/>
-        <span class="pill">Series 2 · Anatomical Couture</span>
-        <span class="zoom-hint">5-Angle Sheet</span>
-      </div>
-      <div class="body">
-        <h2>VALKYRIE-EXO (253 mm)</h2>
-        <p>Meta MHR v1.2.2 (Apache 2.0) + Humanoit contrapposto porcelain sculpture with sculpted coiffure, exact skin-segmented 16-pleat fluted gown, conformal Sheet-Gyroid corset, and 4 sinuous couture wings.</p>
-        <div class="meta">9 Watertight Assemblies · Zero-Overlap SDF Fit · 5 Zero-AMS Plates</div>
-        <div class="links">
-          <button class="btn primary" onclick="loadModel('./valkyrie_exo.html')">Load in 3D Stage</button>
-          <a class="btn sec" href="./valkyrie_exo.html" target="_blank">Fullscreen 3D</a>
-        </div>
-      </div>
-    </div>
-
     <div class="card">
       <div class="thumb" onclick="openSheet('./covers/apex_series/chrono_g1_sheet.jpg')">
         <img src="./covers/apex_series/chrono_g1_hero.jpg" alt="CHRONO-G1 188 mm Open-Worked Skeleton Tourbillon"/>
@@ -132,13 +114,13 @@ h1{font-size:28px;font-weight:700;letter-spacing:-.3px;color:#f8fafc}
 
     <div class="card">
       <div class="thumb" onclick="openSheet('./covers/apex_series/lumina_gyre_sheet.jpg')">
-        <img src="./covers/apex_series/lumina_gyre_hero.jpg" alt="LUMINA-GYRE 235 mm Architectural Caustic Table Lamp"/>
-        <span class="pill">Series 2 · Architectural Lighting</span>
+        <img src="./covers/apex_series/lumina_gyre_hero.jpg" alt="LUMINA-GYRE v2 232 mm Zero-Support Bambu FDM Table Lamp"/>
+        <span class="pill">Series 2 · Bambu FDM Lighting</span>
         <span class="zoom-hint">5-Angle Sheet</span>
       </div>
       <div class="body">
         <h2>LUMINA-GYRE v2 Bambu FDM Lamp (232 mm)</h2>
-        <p>Bambu FDM engineered zero-support lamp: 32-strand 36-deg Gothic diagrid shade + continuous Beer-Lambert Sheet-Gyroid optical core + 6 flat-printed snap-fit planar gold arch fins (0 floating islands, 0% overhang >55 deg, 0 glue).</p>
+        <p>Bambu FDM engineered zero-support lamp: 32-strand 36-deg Gothic diagrid shade, continuous Beer-Lambert Sheet-Gyroid optical core, and 6 flat-printed snap-fit planar gold arch fins (0 floating islands, 0% overhang &gt;55 deg, 0 glue).</p>
         <div class="meta">6 Snap-Fit Assemblies · 0 Floating Islands · LED Kit 001 + E27 · 5 Plates</div>
         <div class="links">
           <button class="btn primary" onclick="loadModel('./lumina_gyre.html')">Load in 3D Stage</button>
